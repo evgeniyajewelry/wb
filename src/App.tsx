@@ -1,0 +1,138 @@
+import { useCallback, useState } from 'react';
+import { HomeView } from './components/HomeView';
+import { Layout } from './components/Layout';
+import { PracticesView } from './components/PracticesView';
+import { ProgressView } from './components/ProgressView';
+import { ReaderView } from './components/ReaderView';
+import { ReflectionsView } from './components/ReflectionsView';
+import { WorkbookView } from './components/WorkbookView';
+import { CHAPTERS } from './data/chapters';
+import { useWorkbookState } from './hooks/useWorkbookState';
+import type { ViewRoute } from './types/workbook';
+
+export default function App() {
+  const {
+    state,
+    toastMessage,
+    donePagesCount,
+    readyChaptersCount,
+    completedReadyChaptersCount,
+    touchChapter,
+    setChapterPage,
+    toggleChapterDone,
+    saveDraft,
+    saveReflection,
+    deleteReflection,
+    logPracticeSession,
+  } = useWorkbookState();
+
+  const [currentView, setCurrentView] = useState<ViewRoute>('home');
+  const [activeChapterNumber, setActiveChapterNumber] = useState<number | null>(
+    null
+  );
+
+  const navigate = useCallback((view: ViewRoute) => {
+    setCurrentView(view);
+    if (view !== 'reader') {
+      setActiveChapterNumber(null);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const openChapter = useCallback(
+    (chapterNumber: number) => {
+      setActiveChapterNumber(chapterNumber);
+      setCurrentView('reader');
+      touchChapter(chapterNumber);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [touchChapter]
+  );
+
+  const handleQuickRead = useCallback(() => {
+    if (state.lastChapterNumber) {
+      openChapter(state.lastChapterNumber);
+    } else {
+      navigate('workbook');
+    }
+  }, [state.lastChapterNumber, openChapter, navigate]);
+
+  const quickReadLabel = state.lastChapterNumber
+    ? `Розділ ${state.lastChapterNumber}`
+    : 'До воркбуку';
+
+  const activeChapter =
+    activeChapterNumber !== null
+      ? CHAPTERS.find((c) => c.number === activeChapterNumber) ?? null
+      : null;
+
+  return (
+    <Layout
+      currentView={currentView}
+      onNavigate={navigate}
+      onQuickRead={handleQuickRead}
+      quickReadLabel={quickReadLabel}
+      toastMessage={toastMessage}
+    >
+      {currentView === 'home' && (
+        <HomeView
+          state={state}
+          donePagesCount={donePagesCount}
+          readyChaptersCount={readyChaptersCount}
+          completedReadyChaptersCount={completedReadyChaptersCount}
+          onNavigate={navigate}
+          onOpenChapter={openChapter}
+        />
+      )}
+
+      {currentView === 'workbook' && (
+        <WorkbookView state={state} onOpenChapter={openChapter} />
+      )}
+
+      {currentView === 'reader' && activeChapter && (
+        <ReaderView
+          chapter={activeChapter}
+          state={state}
+          onBackToWorkbook={() => navigate('workbook')}
+          onOpenChapter={openChapter}
+          onPageChange={setChapterPage}
+          onToggleChapterDone={toggleChapterDone}
+          onSaveDraft={saveDraft}
+          onSaveReflection={saveReflection}
+          onLogSession={logPracticeSession}
+        />
+      )}
+
+      {currentView === 'reader' && !activeChapter && (
+        <WorkbookView state={state} onOpenChapter={openChapter} />
+      )}
+
+      {currentView === 'practices' && (
+        <PracticesView
+          state={state}
+          onOpenChapter={openChapter}
+          onLogSession={logPracticeSession}
+        />
+      )}
+
+      {currentView === 'progress' && (
+        <ProgressView
+          state={state}
+          donePagesCount={donePagesCount}
+          readyChaptersCount={readyChaptersCount}
+          completedReadyChaptersCount={completedReadyChaptersCount}
+          onOpenChapter={openChapter}
+        />
+      )}
+
+      {currentView === 'reflections' && (
+        <ReflectionsView
+          reflections={state.reflections}
+          onDeleteReflection={deleteReflection}
+          onOpenChapter={openChapter}
+          onGoToWorkbook={() => navigate('workbook')}
+        />
+      )}
+    </Layout>
+  );
+}
