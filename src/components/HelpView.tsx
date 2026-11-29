@@ -1,4 +1,5 @@
 import { BookOpen, CircleHelp, Contact, UserRound } from 'lucide-react';
+import type { ComponentType } from 'react';
 import type { ViewRoute } from '../types/workbook';
 
 type HelpCategory = Extract<ViewRoute, 'how-to' | 'account' | 'faq' | 'contacts'>;

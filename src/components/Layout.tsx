@@ -118,7 +118,7 @@ export function Layout({
           </div>
         </div>
 
-        <nav aria-label="Довідка та підтримка" className="xl:hidden md:hidden grid grid-cols-2 gap-x-3 gap-y-1 px-5 pb-3">
+        <nav aria-label="Довідка та підтримка" className="xl:hidden grid grid-cols-2 gap-x-3 gap-y-1 px-5 pb-3">
           {HELP_ITEMS.map((item) => (
             <button
               key={item.id}
