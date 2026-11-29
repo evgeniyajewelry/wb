@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { HomeView } from './components/HomeView';
+import { HelpView } from './components/HelpView';
 import { Layout } from './components/Layout';
 import { PracticesView } from './components/PracticesView';
 import { ProgressView } from './components/ProgressView';
@@ -155,6 +156,11 @@ export default function App() {
           onGoToWorkbook={() => navigate('workbook')}
         />
       )}
+
+      {currentView === 'how-to' && <HelpView category="how-to" />}
+      {currentView === 'account' && <HelpView category="account" />}
+      {currentView === 'faq' && <HelpView category="faq" />}
+      {currentView === 'contacts' && <HelpView category="contacts" />}
     </Layout>
   );
 }

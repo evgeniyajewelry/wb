@@ -39,6 +39,16 @@ export interface WorkbookState {
   lastChapterNumber?: number;
 }
 
-export type ViewRoute = 'home' | 'workbook' | 'reader' | 'practices' | 'progress' | 'reflections';
+export type ViewRoute =
+  | 'home'
+  | 'workbook'
+  | 'reader'
+  | 'practices'
+  | 'progress'
+  | 'reflections'
+  | 'how-to'
+  | 'account'
+  | 'faq'
+  | 'contacts';
 
 export type ChapterFilter = 'all' | 'ready' | 'development';

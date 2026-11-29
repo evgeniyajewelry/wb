@@ -14,7 +14,7 @@ interface LayoutProps {
 }
 
 const NAV_ITEMS: Array<{
-  id: Exclude<ViewRoute, 'reader'>;
+  id: Exclude<ViewRoute, 'reader' | 'how-to' | 'account' | 'faq' | 'contacts'>;
   label: string;
   mobileLabel: string;
   icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
@@ -24,6 +24,13 @@ const NAV_ITEMS: Array<{
   { id: 'practices', label: 'Практики', mobileLabel: 'Практики', icon: Compass },
   { id: 'progress', label: 'Прогрес', mobileLabel: 'Прогрес', icon: Clock },
   { id: 'reflections', label: 'Рефлексії', mobileLabel: 'Нотатки', icon: PenLine },
+];
+
+const HELP_ITEMS: Array<{ id: Extract<ViewRoute, 'how-to' | 'account' | 'faq' | 'contacts'>; label: string; shortLabel: string }> = [
+  { id: 'how-to', label: 'Як користуватися воркбуком', shortLabel: 'Як користуватися' },
+  { id: 'account', label: 'Особистий кабінет', shortLabel: 'Кабінет' },
+  { id: 'faq', label: 'FAQ', shortLabel: 'FAQ' },
+  { id: 'contacts', label: 'Контакти', shortLabel: 'Контакти' },
 ];
 
 export function Layout({
@@ -40,10 +47,8 @@ export function Layout({
 
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-ink">
-      {/* Desktop & Tablet Header — 3-Zone Top Bar Contract */}
       <header className="border-b border-line bg-paper/95 backdrop-blur-sm md:sticky md:top-0 z-30">
-        <div className="max-w-[1200px] mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-line Wordmark */}
+        <div className="max-w-[1200px] mx-auto px-5 md:px-8 min-h-16 flex flex-wrap items-center justify-between gap-x-5">
           <button
             type="button"
             onClick={() => onNavigate('home')}
@@ -52,8 +57,7 @@ export function Layout({
             Мій воркбук
           </button>
 
-          {/* Zone 2: Concise single-line navigation links */}
-          <nav aria-label="Основна навігація" className="hidden md:flex items-center gap-7">
+          <nav aria-label="Основна навігація" className="hidden md:flex items-center gap-5 lg:gap-7">
             {NAV_ITEMS.map((item) => {
               const isActive = activeNavId === item.id;
               return (
@@ -63,24 +67,37 @@ export function Layout({
                   onClick={() => onNavigate(item.id)}
                   aria-current={isActive ? 'page' : undefined}
                   className={`relative py-5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    isActive
-                      ? 'text-ink'
-                      : 'text-ink-muted hover:text-ink'
+                    isActive ? 'text-ink' : 'text-ink-muted hover:text-ink'
                   }`}
                 >
                   {item.label}
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-0.5 bg-sage"
-                    />
-                  )}
+                  {isActive && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-sage" />}
                 </button>
               );
             })}
           </nav>
 
-          {/* Zone 3: Single primary action */}
+          <nav aria-label="Довідка та підтримка" className="hidden xl:flex items-center gap-3">
+            {HELP_ITEMS.map((item) => {
+              const isActive = currentView === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onNavigate(item.id)}
+                  aria-label={item.label}
+                  aria-current={isActive ? 'page' : undefined}
+                  title={item.label}
+                  className={`text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    isActive ? 'text-sage' : 'text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {item.shortLabel}
+                </button>
+              );
+            })}
+          </nav>
+
           <div className="shrink-0 flex items-center gap-2">
             <button
               type="button"
@@ -89,11 +106,7 @@ export function Layout({
               title={theme === 'light' ? 'Темна тема' : 'Світла тема'}
               className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-line bg-paper text-ink-muted hover:text-ink hover:bg-parchment transition-colors cursor-pointer"
             >
-              {theme === 'light' ? (
-                <Moon className="w-[18px] h-[18px]" strokeWidth={1.8} />
-              ) : (
-                <Sun className="w-[18px] h-[18px]" strokeWidth={1.8} />
-              )}
+              {theme === 'light' ? <Moon className="w-[18px] h-[18px]" strokeWidth={1.8} /> : <Sun className="w-[18px] h-[18px]" strokeWidth={1.8} />}
             </button>
             <button
               type="button"
@@ -104,39 +117,44 @@ export function Layout({
             </button>
           </div>
         </div>
+
+        <nav aria-label="Довідка та підтримка" className="xl:hidden md:hidden grid grid-cols-2 gap-x-3 gap-y-1 px-5 pb-3">
+          {HELP_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onNavigate(item.id)}
+              aria-current={currentView === item.id ? 'page' : undefined}
+              className={`text-left text-xs py-1 transition-colors cursor-pointer ${
+                currentView === item.id ? 'text-sage font-semibold' : 'text-ink-muted'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 w-full max-w-[1200px] mx-auto px-5 md:px-8 pt-7 pb-24 md:py-10">
         {children}
       </main>
 
-      {/* Quiet Editorial Footer */}
       <footer className="border-t border-line bg-paper/60 hidden md:block">
         <div className="max-w-[1200px] mx-auto px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
           <p>
             Мій воркбук · Простір навчання та відкриттів. Усі записи зберігаються локально на цьому пристрої.
           </p>
           <div className="flex items-center gap-5">
-            <button
-              type="button"
-              onClick={() => onNavigate('workbook')}
-              className="hover:text-ink transition-colors whitespace-nowrap cursor-pointer"
-            >
+            <button type="button" onClick={() => onNavigate('workbook')} className="hover:text-ink transition-colors whitespace-nowrap cursor-pointer">
               Усі розділи
             </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('reflections')}
-              className="hover:text-ink transition-colors whitespace-nowrap cursor-pointer"
-            >
+            <button type="button" onClick={() => onNavigate('reflections')} className="hover:text-ink transition-colors whitespace-nowrap cursor-pointer">
               Мої рефлексії
             </button>
           </div>
         </div>
       </footer>
 
-      {/* Mobile Bottom Navigation — capped at 64px (< 15% mobile viewport height) */}
       <nav
         aria-label="Мобільна навігація"
         className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-paper border-t border-line px-1 py-1.5 grid grid-cols-5 gap-1"
@@ -161,13 +179,8 @@ export function Layout({
         })}
       </nav>
 
-      {/* Non-blocking Toast Banner */}
       {toastMessage && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-40 px-4 py-2.5 rounded-lg bg-ink text-white text-sm font-medium shadow-md max-w-[90vw] text-center"
-        >
+        <div role="status" aria-live="polite" className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-40 px-4 py-2.5 rounded-lg bg-ink text-white text-sm font-medium shadow-md max-w-[90vw] text-center">
           {toastMessage}
         </div>
       )}
