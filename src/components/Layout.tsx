@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Clock, Compass, Home, PenLine } from 'lucide-react';
+import { BookOpen, Clock, Compass, Home, Moon, PenLine, Sun } from 'lucide-react';
 import type { ViewRoute } from '../types/workbook';
 
 interface LayoutProps {
@@ -8,6 +8,8 @@ interface LayoutProps {
   onQuickRead: () => void;
   quickReadLabel: string;
   toastMessage: string | null;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
   children: React.ReactNode;
 }
 
@@ -30,6 +32,8 @@ export function Layout({
   onQuickRead,
   quickReadLabel,
   toastMessage,
+  theme,
+  onToggleTheme,
   children,
 }: LayoutProps) {
   const activeNavId = currentView === 'reader' ? 'workbook' : currentView;
@@ -77,7 +81,20 @@ export function Layout({
           </nav>
 
           {/* Zone 3: Single primary action */}
-          <div className="shrink-0">
+          <div className="shrink-0 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={theme === 'light' ? 'Увімкнути темну тему' : 'Увімкнути світлу тему'}
+              title={theme === 'light' ? 'Темна тема' : 'Світла тема'}
+              className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-line bg-paper text-ink-muted hover:text-ink hover:bg-parchment transition-colors cursor-pointer"
+            >
+              {theme === 'light' ? (
+                <Moon className="w-[18px] h-[18px]" strokeWidth={1.8} />
+              ) : (
+                <Sun className="w-[18px] h-[18px]" strokeWidth={1.8} />
+              )}
+            </button>
             <button
               type="button"
               onClick={onQuickRead}

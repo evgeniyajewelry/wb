@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { HomeView } from './components/HomeView';
 import { Layout } from './components/Layout';
 import { PracticesView } from './components/PracticesView';
@@ -26,7 +26,27 @@ export default function App() {
     logPracticeSession,
   } = useWorkbookState();
 
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      return localStorage.getItem('wb-theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
   const [currentView, setCurrentView] = useState<ViewRoute>('home');
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('wb-theme', theme);
+    } catch {
+      // The theme still works for this session when storage is unavailable.
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((currentTheme) => currentTheme === 'light' ? 'dark' : 'light');
+  }, []);
   const [activeChapterNumber, setActiveChapterNumber] = useState<number | null>(
     null
   );
@@ -73,6 +93,8 @@ export default function App() {
       onQuickRead={handleQuickRead}
       quickReadLabel={quickReadLabel}
       toastMessage={toastMessage}
+      theme={theme}
+      onToggleTheme={toggleTheme}
     >
       {currentView === 'home' && (
         <HomeView

@@ -1,28 +1,64 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: light;
+  --theme-canvas: #f7f5f0;
+  --theme-paper: #ffffff;
+  --theme-parchment: #efeae0;
+  --theme-ink: #1e2422;
+  --theme-ink-muted: #525b58;
+  --theme-line: #e2dfd6;
+  --theme-sage: #3d5a4f;
+  --theme-sage-hover: #2f463d;
+  --theme-sage-tint: #e6eee9;
+  --theme-sage-ink: #233a31;
+  --theme-amber-warm: #7a5b32;
+  --theme-amber-surface: #f5efe4;
+  --theme-danger: #9b3d35;
+  --theme-danger-surface: #fae9e7;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --theme-canvas: #171c1a;
+  --theme-paper: #202724;
+  --theme-parchment: #2a332e;
+  --theme-ink: #edf1ed;
+  --theme-ink-muted: #b0bbb4;
+  --theme-line: #3a4640;
+  --theme-sage: #9ab9a7;
+  --theme-sage-hover: #b0cbb9;
+  --theme-sage-tint: #2d3c34;
+  --theme-sage-ink: #dce9df;
+  --theme-amber-warm: #d6b987;
+  --theme-amber-surface: #3a3328;
+  --theme-danger: #f0a29a;
+  --theme-danger-surface: #422c2a;
+}
+
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
-
-  --color-canvas: #f7f5f0;
-  --color-paper: #ffffff;
-  --color-parchment: #efeae0;
-  --color-ink: #1e2422;
-  --color-ink-muted: #525b58;
-  --color-line: #e2dfd6;
-  --color-sage: #3d5a4f;
-  --color-sage-hover: #2f463d;
-  --color-sage-tint: #e6eee9;
-  --color-sage-ink: #233a31;
-  --color-amber-warm: #7a5b32;
-  --color-amber-surface: #f5efe4;
-  --color-danger: #9b3d35;
-  --color-danger-surface: #fae9e7;
+  --color-canvas: var(--theme-canvas);
+  --color-paper: var(--theme-paper);
+  --color-parchment: var(--theme-parchment);
+  --color-ink: var(--theme-ink);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-line: var(--theme-line);
+  --color-sage: var(--theme-sage);
+  --color-sage-hover: var(--theme-sage-hover);
+  --color-sage-tint: var(--theme-sage-tint);
+  --color-sage-ink: var(--theme-sage-ink);
+  --color-amber-warm: var(--theme-amber-warm);
+  --color-amber-surface: var(--theme-amber-surface);
+  --color-danger: var(--theme-danger);
+  --color-danger-surface: var(--theme-danger-surface);
 }
 
 @layer base {
   html {
+    transition: background-color 240ms ease, color 240ms ease;
     background-color: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -31,6 +67,7 @@
   }
 
   body {
+    transition: background-color 240ms ease, color 240ms ease;
     margin: 0;
     background-color: var(--color-canvas);
     color: var(--color-ink);
@@ -41,6 +78,23 @@
   h2,
   h3 {
     text-wrap: balance;
+  }
+
+  body,
+  header,
+  footer,
+  main,
+  nav,
+  button,
+  section,
+  article,
+  aside,
+  input,
+  textarea,
+  select {
+    transition-property: background-color, border-color, color, box-shadow;
+    transition-duration: 240ms;
+    transition-timing-function: ease;
   }
 
   :focus-visible {
