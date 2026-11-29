@@ -13,7 +13,7 @@ interface LayoutProps {
   children: React.ReactNode;
 }
 
-const NAV_ITEMS: Array<{
+const MAIN_ITEMS: Array<{
   id: Exclude<ViewRoute, 'reader' | 'how-to' | 'account' | 'faq' | 'contacts'>;
   label: string;
   mobileLabel: string;
@@ -26,12 +26,14 @@ const NAV_ITEMS: Array<{
   { id: 'reflections', label: 'Рефлексії', mobileLabel: 'Нотатки', icon: PenLine },
 ];
 
-const HELP_ITEMS: Array<{ id: Extract<ViewRoute, 'how-to' | 'account' | 'faq' | 'contacts'>; label: string; shortLabel: string }> = [
-  { id: 'how-to', label: 'Як користуватися воркбуком', shortLabel: 'Як користуватися' },
-  { id: 'account', label: 'Особистий кабінет', shortLabel: 'Кабінет' },
-  { id: 'faq', label: 'FAQ', shortLabel: 'FAQ' },
-  { id: 'contacts', label: 'Контакти', shortLabel: 'Контакти' },
+const HELP_ITEMS: Array<{ id: Extract<ViewRoute, 'how-to' | 'account' | 'faq' | 'contacts'>; label: string }> = [
+  { id: 'how-to', label: 'Як користуватися воркбуком' },
+  { id: 'account', label: 'Особистий кабінет' },
+  { id: 'faq', label: 'FAQ' },
+  { id: 'contacts', label: 'Контакти' },
 ];
+
+const LINK_CLASS = 'relative py-5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer';
 
 export function Layout({
   currentView,
@@ -44,11 +46,28 @@ export function Layout({
   children,
 }: LayoutProps) {
   const activeNavId = currentView === 'reader' ? 'workbook' : currentView;
+  const allLinks = [...MAIN_ITEMS.map(({ id, label }) => ({ id, label })), ...HELP_ITEMS];
+
+  const renderLink = (item: { id: ViewRoute; label: string }) => {
+    const isActive = activeNavId === item.id;
+    return (
+      <button
+        key={item.id}
+        type="button"
+        onClick={() => onNavigate(item.id)}
+        aria-current={isActive ? 'page' : undefined}
+        className={`${LINK_CLASS} ${isActive ? 'text-ink' : 'text-ink-muted hover:text-ink'}`}
+      >
+        {item.label}
+        {isActive && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-sage" />}
+      </button>
+    );
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-ink">
       <header className="border-b border-line bg-paper/95 backdrop-blur-sm md:sticky md:top-0 z-30">
-        <div className="max-w-[1200px] mx-auto px-5 md:px-8 min-h-16 flex flex-wrap items-center justify-between gap-x-5">
+        <div className="max-w-[1600px] mx-auto px-5 xl:px-8 min-h-16 flex flex-wrap xl:flex-nowrap items-center justify-between gap-x-5">
           <button
             type="button"
             onClick={() => onNavigate('home')}
@@ -57,45 +76,8 @@ export function Layout({
             Мій воркбук
           </button>
 
-          <nav aria-label="Основна навігація" className="hidden md:flex items-center gap-5 lg:gap-7">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeNavId === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onNavigate(item.id)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`relative py-5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    isActive ? 'text-ink' : 'text-ink-muted hover:text-ink'
-                  }`}
-                >
-                  {item.label}
-                  {isActive && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-sage" />}
-                </button>
-              );
-            })}
-          </nav>
-
-          <nav aria-label="Довідка та підтримка" className="hidden xl:flex items-center gap-3">
-            {HELP_ITEMS.map((item) => {
-              const isActive = currentView === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onNavigate(item.id)}
-                  aria-label={item.label}
-                  aria-current={isActive ? 'page' : undefined}
-                  title={item.label}
-                  className={`text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                    isActive ? 'text-sage' : 'text-ink-muted hover:text-ink'
-                  }`}
-                >
-                  {item.shortLabel}
-                </button>
-              );
-            })}
+          <nav aria-label="Основна навігація" className="hidden xl:flex flex-1 items-center justify-center gap-3 2xl:gap-4 min-w-0">
+            {allLinks.map(renderLink)}
           </nav>
 
           <div className="shrink-0 flex items-center gap-2">
@@ -118,20 +100,8 @@ export function Layout({
           </div>
         </div>
 
-        <nav aria-label="Довідка та підтримка" className="xl:hidden grid grid-cols-2 gap-x-3 gap-y-1 px-5 pb-3">
-          {HELP_ITEMS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onNavigate(item.id)}
-              aria-current={currentView === item.id ? 'page' : undefined}
-              className={`text-left text-xs py-1 transition-colors cursor-pointer ${
-                currentView === item.id ? 'text-sage font-semibold' : 'text-ink-muted'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
+        <nav aria-label="Навігація сайту" className="xl:hidden flex items-center gap-5 overflow-x-auto px-5 py-0 md:px-8 border-t border-line/60">
+          {allLinks.map(renderLink)}
         </nav>
       </header>
 
@@ -159,7 +129,7 @@ export function Layout({
         aria-label="Мобільна навігація"
         className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-paper border-t border-line px-1 py-1.5 grid grid-cols-5 gap-1"
       >
-        {NAV_ITEMS.map((item) => {
+        {MAIN_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = activeNavId === item.id;
           return (
