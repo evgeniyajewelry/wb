@@ -52,10 +52,10 @@ export function HomeView({
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={() => onNavigate('workbook')}
+              onClick={() => onNavigate('workbooks')}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-sage hover:bg-sage-hover text-white text-sm font-medium transition-colors whitespace-nowrap min-h-[44px] cursor-pointer"
             >
-              <span>Відкрити воркбук</span>
+              <span>Переглянути воркбуки</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.8} />
             </button>
             <button
