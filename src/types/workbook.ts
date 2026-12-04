@@ -41,7 +41,8 @@ export interface WorkbookState {
 
 export type ViewRoute =
   | 'home'
-  | 'workbook'
+  | 'workbooks'
+  | 'workbook-1'
   | 'reader'
   | 'practices'
   | 'progress'
