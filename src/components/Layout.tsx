@@ -14,13 +14,13 @@ interface LayoutProps {
 }
 
 const MAIN_ITEMS: Array<{
-  id: Exclude<ViewRoute, 'reader' | 'how-to' | 'account' | 'faq' | 'contacts'>;
+  id: Exclude<ViewRoute, 'reader' | 'workbooks' | 'workbook-1' | 'how-to' | 'account' | 'faq' | 'contacts'>;
   label: string;
   mobileLabel: string;
   icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
 }> = [
   { id: 'home', label: 'Огляд', mobileLabel: 'Огляд', icon: Home },
-  { id: 'workbook', label: 'Воркбук', mobileLabel: 'Воркбук', icon: BookOpen },
+  { id: 'workbooks', label: 'Воркбуки', mobileLabel: 'Воркбуки', icon: BookOpen },
   { id: 'practices', label: 'Практики', mobileLabel: 'Практики', icon: Compass },
   { id: 'progress', label: 'Прогрес', mobileLabel: 'Прогрес', icon: Clock },
   { id: 'reflections', label: 'Рефлексії', mobileLabel: 'Нотатки', icon: PenLine },
@@ -45,7 +45,7 @@ export function Layout({
   onToggleTheme,
   children,
 }: LayoutProps) {
-  const activeNavId = currentView === 'reader' ? 'workbook' : currentView;
+  const activeNavId = currentView === 'reader' || currentView === 'workbook-1' ? 'workbooks' : currentView;
   const allLinks = [...MAIN_ITEMS.map(({ id, label }) => ({ id, label })), ...HELP_ITEMS];
 
   const renderLink = (item: { id: ViewRoute; label: string }) => {
@@ -115,7 +115,7 @@ export function Layout({
             Мій воркбук · Простір навчання та відкриттів. Усі записи зберігаються локально на цьому пристрої.
           </p>
           <div className="flex items-center gap-5">
-            <button type="button" onClick={() => onNavigate('workbook')} className="hover:text-ink transition-colors whitespace-nowrap cursor-pointer">
+            <button type="button" onClick={() => onNavigate('workbook-1')} className="hover:text-ink transition-colors whitespace-nowrap cursor-pointer">
               Усі розділи
             </button>
             <button type="button" onClick={() => onNavigate('reflections')} className="hover:text-ink transition-colors whitespace-nowrap cursor-pointer">
