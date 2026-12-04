@@ -40,7 +40,7 @@ export function WorkbookView({ state, onOpenChapter }: WorkbookViewProps) {
             Бібліотека
           </p>
           <h1 className="mt-1.5 font-serif text-4xl sm:text-[42px] font-semibold text-ink leading-tight">
-            Мій воркбук
+            Воркбук «Підсвідомість може все»
           </h1>
           <p className="mt-2 text-sm sm:text-base text-ink-muted max-w-[60ch]">
             Вільний доступ до всіх розділів. Обирай власний темп і порядок.
