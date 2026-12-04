@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, BookOpen, Compass, PenLine, TrendingUp } from 'lucide-react';
-import heroDeskImg from '../assets/2ff6acc5-8943-4e82-80ba-a6eeeee62317.png';
+import heroDeskImg from '../assets/Image_hxhwx6hxhwx6hxhw.jpg';
 import { CHAPTERS, getChapterExcerpt } from '../data/chapters';
 import type { ViewRoute, WorkbookState } from '../types/workbook';
 
@@ -79,7 +79,7 @@ export function HomeView({
               alt="Натхненний банер воркбука із закликом почати свій шлях до усвідомленого життя"
               referrerPolicy="no-referrer"
               onError={() => setImgError(true)}
-              className="w-full h-full max-h-[340px] lg:max-h-none lg:h-full object-cover object-[100%_center] scale-[1.45] origin-right block"
+              className="w-full h-full max-h-[340px] lg:max-h-none lg:h-full object-cover object-center block"
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center text-ink-muted">
