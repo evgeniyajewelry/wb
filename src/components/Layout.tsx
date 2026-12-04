@@ -1,5 +1,5 @@
-import React from 'react';
-import { BookOpen, Clock, Compass, Home, Moon, PenLine, Sun } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowUp, BookOpen, Clock, Compass, Home, Moon, PenLine, Sun } from 'lucide-react';
 import type { ViewRoute } from '../types/workbook';
 
 interface LayoutProps {
@@ -47,6 +47,19 @@ export function Layout({
 }: LayoutProps) {
   const activeNavId = currentView === 'reader' || currentView === 'workbook-1' ? 'workbooks' : currentView;
   const allLinks = [...MAIN_ITEMS.map(({ id, label }) => ({ id, label })), ...HELP_ITEMS];
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    if (currentView !== 'home') {
+      setShowBackToTop(false);
+      return;
+    }
+
+    const updateVisibility = () => setShowBackToTop(window.scrollY > 360);
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    return () => window.removeEventListener('scroll', updateVisibility);
+  }, [currentView]);
 
   const renderLink = (item: { id: ViewRoute; label: string }) => {
     const isActive = activeNavId === item.id;
@@ -148,6 +161,18 @@ export function Layout({
           );
         })}
       </nav>
+
+      {currentView === 'home' && showBackToTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Повернутися на початок сторінки"
+          title="На початок сторінки"
+          className="fixed right-5 bottom-24 md:bottom-8 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-sage text-white shadow-lg ring-1 ring-white/30 transition-all duration-300 hover:-translate-y-1 hover:bg-sage-hover hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage motion-safe:animate-[scrollTopFloat_2.4s_ease-in-out_infinite]"
+        >
+          <ArrowUp className="h-5 w-5" strokeWidth={2.2} />
+        </button>
+      )}
 
       {toastMessage && (
         <div role="status" aria-live="polite" className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-40 px-4 py-2.5 rounded-lg bg-ink text-white text-sm font-medium shadow-md max-w-[90vw] text-center">
