@@ -56,6 +56,11 @@
   --color-danger-surface: var(--theme-danger-surface);
 }
 
+@keyframes scrollTopFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
 @layer base {
   html {
     transition: background-color 240ms ease, color 240ms ease;
