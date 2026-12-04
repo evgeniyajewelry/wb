@@ -121,7 +121,7 @@ export default function App() {
         <ReaderView
           chapter={activeChapter}
           state={state}
-          onBackToWorkbook={() => navigate('workbook')}
+          onBackToWorkbook={() => navigate('workbook-1')}
           onOpenChapter={openChapter}
           onPageChange={setChapterPage}
           onToggleChapterDone={toggleChapterDone}
@@ -158,7 +158,7 @@ export default function App() {
           reflections={state.reflections}
           onDeleteReflection={deleteReflection}
           onOpenChapter={openChapter}
-          onGoToWorkbook={() => navigate('workbook')}
+          onGoToWorkbook={() => navigate('workbook-1')}
         />
       )}
 
