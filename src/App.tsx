@@ -7,6 +7,7 @@ import { ProgressView } from './components/ProgressView';
 import { ReaderView } from './components/ReaderView';
 import { ReflectionsView } from './components/ReflectionsView';
 import { WorkbookView } from './components/WorkbookView';
+import { WorkbooksView } from './components/WorkbooksView';
 import { CHAPTERS } from './data/chapters';
 import { useWorkbookState } from './hooks/useWorkbookState';
 import type { ViewRoute } from './types/workbook';
@@ -74,7 +75,7 @@ export default function App() {
     if (state.lastChapterNumber) {
       openChapter(state.lastChapterNumber);
     } else {
-      navigate('workbook');
+      navigate('workbook-1');
     }
   }, [state.lastChapterNumber, openChapter, navigate]);
 
@@ -108,7 +109,11 @@ export default function App() {
         />
       )}
 
-      {currentView === 'workbook' && (
+      {currentView === 'workbooks' && (
+        <WorkbooksView onOpenFirstWorkbook={() => navigate('workbook-1')} />
+      )}
+
+      {currentView === 'workbook-1' && (
         <WorkbookView state={state} onOpenChapter={openChapter} />
       )}
 
