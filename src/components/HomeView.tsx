@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, BookOpen, Compass, PenLine, TrendingUp } from 'lucide-react';
-import heroDeskImg from '../assets/homepage-hero.webp';
+import heroDeskImg from '../assets/hero-desk.jpg';
 import { CHAPTERS, getChapterExcerpt } from '../data/chapters';
 import type { ViewRoute, WorkbookState } from '../types/workbook';
 
