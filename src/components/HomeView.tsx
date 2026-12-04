@@ -72,14 +72,14 @@ export function HomeView({
           </div>
         </div>
 
-        <div className="lg:col-span-6 min-h-[240px] lg:min-h-[380px] relative bg-[#E8E0D1] order-first lg:order-last">
+        <div className="lg:col-span-6 min-h-[240px] lg:min-h-[380px] relative bg-[#E8E0D1] order-first lg:order-last overflow-hidden">
           {!imgError ? (
             <img
               src={heroDeskImg}
               alt="Натхненний банер воркбука із закликом почати свій шлях до усвідомленого життя"
               referrerPolicy="no-referrer"
               onError={() => setImgError(true)}
-              className="w-full h-full max-h-[340px] lg:max-h-none lg:h-full object-cover block"
+              className="w-full h-full max-h-[340px] lg:max-h-none lg:h-full object-cover object-[100%_center] scale-[1.45] origin-right block"
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center text-ink-muted">
