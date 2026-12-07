@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { AuthScreen } from './components/AuthScreen';
 import { HomeView } from './components/HomeView';
 import { HelpView } from './components/HelpView';
 import { Layout } from './components/Layout';
@@ -9,84 +10,67 @@ import { ReflectionsView } from './components/ReflectionsView';
 import { WorkbookView } from './components/WorkbookView';
 import { WorkbooksView } from './components/WorkbooksView';
 import { CHAPTERS } from './data/chapters';
+import { useAuth } from './hooks/useAuth';
 import { useWorkbookState } from './hooks/useWorkbookState';
 import type { ViewRoute } from './types/workbook';
 
 export default function App() {
+  const { user, loading: authLoading, signInGoogle, signInEmail, signUpEmail, signOutUser } = useAuth();
   const {
-    state,
-    toastMessage,
-    donePagesCount,
-    readyChaptersCount,
-    completedReadyChaptersCount,
-    touchChapter,
-    setChapterPage,
-    toggleChapterDone,
-    saveDraft,
-    saveReflection,
-    deleteReflection,
-    logPracticeSession,
-  } = useWorkbookState();
+    state, loading: progressLoading, toastMessage, donePagesCount, readyChaptersCount,
+    completedReadyChaptersCount, touchChapter, setChapterPage, toggleChapterDone,
+    saveDraft, saveReflection, deleteReflection, logPracticeSession,
+  } = useWorkbookState(user?.uid ?? null);
 
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    try {
-      return localStorage.getItem('wb-theme') === 'dark' ? 'dark' : 'light';
-    } catch {
-      return 'light';
-    }
+    try { return localStorage.getItem('wb-theme') === 'dark' ? 'dark' : 'light'; }
+    catch { return 'light'; }
   });
   const [currentView, setCurrentView] = useState<ViewRoute>('home');
+  const [activeChapterNumber, setActiveChapterNumber] = useState<number | null>(null);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem('wb-theme', theme);
-    } catch {
-      // The theme still works for this session when storage is unavailable.
-    }
+    try { localStorage.setItem('wb-theme', theme); } catch { /* theme remains active for this session */ }
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
     setTheme((currentTheme) => currentTheme === 'light' ? 'dark' : 'light');
   }, []);
-  const [activeChapterNumber, setActiveChapterNumber] = useState<number | null>(
-    null
-  );
 
   const navigate = useCallback((view: ViewRoute) => {
     setCurrentView(view);
-    if (view !== 'reader') {
-      setActiveChapterNumber(null);
-    }
+    if (view !== 'reader') setActiveChapterNumber(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const openChapter = useCallback(
-    (chapterNumber: number) => {
-      setActiveChapterNumber(chapterNumber);
-      setCurrentView('reader');
-      touchChapter(chapterNumber);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    },
-    [touchChapter]
-  );
+  const openChapter = useCallback((chapterNumber: number) => {
+    setActiveChapterNumber(chapterNumber);
+    setCurrentView('reader');
+    touchChapter(chapterNumber);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [touchChapter]);
 
   const handleQuickRead = useCallback(() => {
-    if (state.lastChapterNumber) {
-      openChapter(state.lastChapterNumber);
-    } else {
-      navigate('workbook-1');
-    }
+    if (state.lastChapterNumber) openChapter(state.lastChapterNumber);
+    else navigate('workbook-1');
   }, [state.lastChapterNumber, openChapter, navigate]);
 
-  const quickReadLabel = state.lastChapterNumber
-    ? `Розділ ${state.lastChapterNumber}`
-    : 'До воркбуку';
+  const quickReadLabel = state.lastChapterNumber ? `Розділ ${state.lastChapterNumber}` : 'До воркбуку';
+  const activeChapter = activeChapterNumber !== null
+    ? CHAPTERS.find((c) => c.number === activeChapterNumber) ?? null : null;
 
-  const activeChapter =
-    activeChapterNumber !== null
-      ? CHAPTERS.find((c) => c.number === activeChapterNumber) ?? null
-      : null;
+  if (authLoading) {
+    return <main className="min-h-screen bg-canvas text-ink flex items-center justify-center"><p className="text-sm text-ink-muted">Перевіряємо авторизацію…</p></main>;
+  }
+
+  if (!user) {
+    return <AuthScreen onGoogle={signInGoogle} onEmailSignIn={signInEmail} onEmailSignUp={signUpEmail} />;
+  }
+
+  if (progressLoading) {
+    return <main className="min-h-screen bg-canvas text-ink flex items-center justify-center"><p className="text-sm text-ink-muted">Завантажуємо ваш прогрес…</p></main>;
+  }
 
   return (
     <Layout
@@ -97,71 +81,17 @@ export default function App() {
       toastMessage={toastMessage}
       theme={theme}
       onToggleTheme={toggleTheme}
+      userEmail={user.email ?? user.displayName ?? 'Користувач'}
+      onSignOut={() => { void signOutUser(); }}
     >
-      {currentView === 'home' && (
-        <HomeView
-          state={state}
-          donePagesCount={donePagesCount}
-          readyChaptersCount={readyChaptersCount}
-          completedReadyChaptersCount={completedReadyChaptersCount}
-          onNavigate={navigate}
-          onOpenChapter={openChapter}
-        />
-      )}
-
-      {currentView === 'workbooks' && (
-        <WorkbooksView onOpenFirstWorkbook={() => navigate('workbook-1')} />
-      )}
-
-      {currentView === 'workbook-1' && (
-        <WorkbookView state={state} onOpenChapter={openChapter} />
-      )}
-
-      {currentView === 'reader' && activeChapter && (
-        <ReaderView
-          chapter={activeChapter}
-          state={state}
-          onBackToWorkbook={() => navigate('workbook-1')}
-          onOpenChapter={openChapter}
-          onPageChange={setChapterPage}
-          onToggleChapterDone={toggleChapterDone}
-          onSaveDraft={saveDraft}
-          onSaveReflection={saveReflection}
-          onLogSession={logPracticeSession}
-        />
-      )}
-
-      {currentView === 'reader' && !activeChapter && (
-        <WorkbookView state={state} onOpenChapter={openChapter} />
-      )}
-
-      {currentView === 'practices' && (
-        <PracticesView
-          state={state}
-          onOpenChapter={openChapter}
-          onLogSession={logPracticeSession}
-        />
-      )}
-
-      {currentView === 'progress' && (
-        <ProgressView
-          state={state}
-          donePagesCount={donePagesCount}
-          readyChaptersCount={readyChaptersCount}
-          completedReadyChaptersCount={completedReadyChaptersCount}
-          onOpenChapter={openChapter}
-        />
-      )}
-
-      {currentView === 'reflections' && (
-        <ReflectionsView
-          reflections={state.reflections}
-          onDeleteReflection={deleteReflection}
-          onOpenChapter={openChapter}
-          onGoToWorkbook={() => navigate('workbook-1')}
-        />
-      )}
-
+      {currentView === 'home' && <HomeView state={state} donePagesCount={donePagesCount} readyChaptersCount={readyChaptersCount} completedReadyChaptersCount={completedReadyChaptersCount} onNavigate={navigate} onOpenChapter={openChapter} />}
+      {currentView === 'workbooks' && <WorkbooksView onOpenFirstWorkbook={() => navigate('workbook-1')} />}
+      {currentView === 'workbook-1' && <WorkbookView state={state} onOpenChapter={openChapter} />}
+      {currentView === 'reader' && activeChapter && <ReaderView chapter={activeChapter} state={state} onBackToWorkbook={() => navigate('workbook-1')} onOpenChapter={openChapter} onPageChange={setChapterPage} onToggleChapterDone={toggleChapterDone} onSaveDraft={saveDraft} onSaveReflection={saveReflection} onLogSession={logPracticeSession} />}
+      {currentView === 'reader' && !activeChapter && <WorkbookView state={state} onOpenChapter={openChapter} />}
+      {currentView === 'practices' && <PracticesView state={state} onOpenChapter={openChapter} onLogSession={logPracticeSession} />}
+      {currentView === 'progress' && <ProgressView state={state} donePagesCount={donePagesCount} readyChaptersCount={readyChaptersCount} completedReadyChaptersCount={completedReadyChaptersCount} onOpenChapter={openChapter} />}
+      {currentView === 'reflections' && <ReflectionsView reflections={state.reflections} onDeleteReflection={deleteReflection} onOpenChapter={openChapter} onGoToWorkbook={() => navigate('workbook-1')} />}
       {currentView === 'how-to' && <HelpView category="how-to" />}
       {currentView === 'account' && <HelpView category="account" />}
       {currentView === 'faq' && <HelpView category="faq" />}
