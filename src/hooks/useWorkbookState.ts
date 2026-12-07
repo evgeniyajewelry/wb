@@ -75,7 +75,7 @@ export function useWorkbookState(uid: string) {
         setState(localState);
         lastSyncedRef.current = serialized;
         if (serialized !== JSON.stringify(DEFAULT_STATE)) {
-          void set(progressRef, localState).catch(() => showToast('Не вдалося перенести локальний прогрес у Firebase.'));
+          void set(progressRef, localState).then(() => { try { localStorage.removeItem(LEGACY_STORAGE_KEY); } catch { /* migration cleanup is optional */ } }).catch(() => showToast('Не вдалося перенести локальний прогрес у Firebase.'));
         }
         try { localStorage.setItem(`workbook_mvp_v1_${uid}`, serialized); } catch { /* local backup is optional */ }
       }
