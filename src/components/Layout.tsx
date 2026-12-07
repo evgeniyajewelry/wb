@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUp, BookOpen, Clock, Compass, Home, Moon, PenLine, Sun } from 'lucide-react';
+import { ArrowUp, BookOpen, Clock, Compass, Home, LogOut, Moon, PenLine, Sun } from 'lucide-react';
 import type { ViewRoute } from '../types/workbook';
 
 interface LayoutProps {
@@ -10,6 +10,8 @@ interface LayoutProps {
   toastMessage: string | null;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
+  userEmail: string;
+  onSignOut: () => void;
   children: React.ReactNode;
 }
 
@@ -43,6 +45,8 @@ export function Layout({
   toastMessage,
   theme,
   onToggleTheme,
+  userEmail,
+  onSignOut,
   children,
 }: LayoutProps) {
   const activeNavId = currentView === 'reader' || currentView === 'workbook-1' ? 'workbooks' : currentView;
@@ -103,6 +107,16 @@ export function Layout({
             >
               {theme === 'light' ? <Moon className="w-[18px] h-[18px]" strokeWidth={1.8} /> : <Sun className="w-[18px] h-[18px]" strokeWidth={1.8} />}
             </button>
+            <span className="hidden 2xl:block max-w-36 truncate text-xs text-ink-muted" title={userEmail}>{userEmail}</span>
+            <button
+              type="button"
+              onClick={onSignOut}
+              aria-label="Вийти з акаунта"
+              title="Вийти з акаунта"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-line bg-paper text-ink-muted hover:text-ink hover:bg-parchment transition-colors cursor-pointer"
+            >
+              <LogOut className="w-[18px] h-[18px]" strokeWidth={1.8} />
+            </button>
             <button
               type="button"
               onClick={onQuickRead}
@@ -125,7 +139,7 @@ export function Layout({
       <footer className="border-t border-line bg-paper/60 hidden md:block">
         <div className="max-w-[1200px] mx-auto px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
           <p>
-            Мій воркбук · Простір навчання та відкриттів. Усі записи зберігаються локально на цьому пристрої.
+            Мій воркбук · Простір навчання та відкриттів. Ваш прогрес синхронізується з вашим особистим акаунтом.
           </p>
           <div className="flex items-center gap-5">
             <button type="button" onClick={() => onNavigate('workbook-1')} className="hover:text-ink transition-colors whitespace-nowrap cursor-pointer">
