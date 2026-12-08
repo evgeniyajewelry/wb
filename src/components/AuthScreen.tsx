@@ -57,7 +57,7 @@ export function AuthScreen({ onGoogle, onEmailSignIn, onEmailSignUp }: AuthScree
           </div>
         </div>
         <p className="text-center text-xs uppercase tracking-[0.2em] text-ink-muted mb-2">Особистий простір</p>
-        <h1 className="font-serif text-3xl font-semibold text-center mb-2">Мій воркбук</h1>
+        <h1 className="font-serif text-3xl font-semibold text-center mb-2">Sensum</h1>
         <p className="text-sm text-ink-muted text-center mb-7">Увійдіть, щоб зберігати прогрес і продовжувати роботу з будь-якого пристрою.</p>
 
         <button type="button" disabled={busy} onClick={() => void run(onGoogle)} className="w-full min-h-12 rounded-lg border border-line bg-paper hover:bg-parchment disabled:opacity-60 font-medium flex items-center justify-center gap-3 transition-colors">
