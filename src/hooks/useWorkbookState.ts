@@ -115,9 +115,10 @@ export function useWorkbookState(uid: string | null) {
   const persistState = useCallback((updater: (prev: WorkbookState) => WorkbookState) => {
     setState((prev) => {
       const next = updater(prev);
-      try { localStorage.setItem(uid ? `workbook_mvp_v1_${uid}` : LEGACY_STORAGE_KEY, JSON.stringify(next)); } catch {
-          showToast('Не вдалося створити локальну резервну копію даних.');
-        }
+      try {
+        localStorage.setItem(uid ? `workbook_mvp_v1_${uid}` : LEGACY_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        showToast('Не вдалося створити локальну резервну копію даних.');
       }
       return next;
     });
