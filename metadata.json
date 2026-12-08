@@ -1,6 +1,6 @@
 {
-  "name": "Мій воркбук",
-  "description": "Особистий навчальний простір для читання розділів, щоденних практик усвідомленості, рефлексій та відстеження прогресу.",
+  "name": "Sensum",
+  "description": "Простір практичних знань, усвідомлених рішень та маленьких кроків до себе.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
