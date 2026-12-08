@@ -30,7 +30,7 @@ function readLocalState(uid?: string): WorkbookState {
 
 export function useWorkbookState(uid: string | null) {
   const [state, setState] = useState<WorkbookState>(DEFAULT_STATE);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(Boolean(uid));
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const readyRef = useRef(false);
