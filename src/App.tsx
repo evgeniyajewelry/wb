@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { AccountView } from './components/AccountView';
 import { AuthScreen } from './components/AuthScreen';
 import { HomeView } from './components/HomeView';
 import { HelpView } from './components/HelpView';
@@ -60,14 +61,6 @@ export default function App() {
   const activeChapter = activeChapterNumber !== null
     ? CHAPTERS.find((c) => c.number === activeChapterNumber) ?? null : null;
 
-  if (authLoading) {
-    return <main className="min-h-screen bg-canvas text-ink flex items-center justify-center"><p className="text-sm text-ink-muted">Перевіряємо авторизацію…</p></main>;
-  }
-
-  if (!user) {
-    return <AuthScreen onGoogle={signInGoogle} onEmailSignIn={signInEmail} onEmailSignUp={signUpEmail} />;
-  }
-
   if (progressLoading) {
     return <main className="min-h-screen bg-canvas text-ink flex items-center justify-center"><p className="text-sm text-ink-muted">Завантажуємо ваш прогрес…</p></main>;
   }
@@ -81,8 +74,8 @@ export default function App() {
       toastMessage={toastMessage}
       theme={theme}
       onToggleTheme={toggleTheme}
-      userEmail={user.email ?? user.displayName ?? 'Користувач'}
-      onSignOut={() => { void signOutUser(); }}
+      userEmail={user?.email ?? user?.displayName ?? null}
+      onSignOut={user ? () => { void signOutUser(); navigate('home'); } : undefined}
     >
       {currentView === 'home' && <HomeView state={state} donePagesCount={donePagesCount} readyChaptersCount={readyChaptersCount} completedReadyChaptersCount={completedReadyChaptersCount} onNavigate={navigate} onOpenChapter={openChapter} />}
       {currentView === 'workbooks' && <WorkbooksView onOpenFirstWorkbook={() => navigate('workbook-1')} />}
@@ -93,7 +86,13 @@ export default function App() {
       {currentView === 'progress' && <ProgressView state={state} donePagesCount={donePagesCount} readyChaptersCount={readyChaptersCount} completedReadyChaptersCount={completedReadyChaptersCount} onOpenChapter={openChapter} />}
       {currentView === 'reflections' && <ReflectionsView reflections={state.reflections} onDeleteReflection={deleteReflection} onOpenChapter={openChapter} onGoToWorkbook={() => navigate('workbook-1')} />}
       {currentView === 'how-to' && <HelpView category="how-to" />}
-      {currentView === 'account' && <HelpView category="account" />}
+      {currentView === 'account' && (
+        authLoading
+          ? <section className="max-w-3xl mx-auto text-sm text-ink-muted">Перевіряємо обліковий запис…</section>
+          : user
+            ? <AccountView email={user.email} displayName={user.displayName} onSignOut={() => { void signOutUser(); navigate('home'); }} />
+            : <AuthScreen onGoogle={signInGoogle} onEmailSignIn={signInEmail} onEmailSignUp={signUpEmail} />
+      )}
       {currentView === 'faq' && <HelpView category="faq" />}
       {currentView === 'contacts' && <HelpView category="contacts" />}
     </Layout>
