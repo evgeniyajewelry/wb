@@ -18,9 +18,9 @@ function normalizeState(value: unknown): WorkbookState {
   };
 }
 
-function readLocalState(uid: string): WorkbookState {
+function readLocalState(uid?: string): WorkbookState {
   try {
-    const scoped = localStorage.getItem(`workbook_mvp_v1_${uid}`);
+    const scoped = uid ? localStorage.getItem(`workbook_mvp_v1_${uid}`) : null;
     const legacy = scoped ? null : localStorage.getItem(LEGACY_STORAGE_KEY);
     return normalizeState(JSON.parse(scoped ?? legacy ?? 'null'));
   } catch {
@@ -28,7 +28,7 @@ function readLocalState(uid: string): WorkbookState {
   }
 }
 
-export function useWorkbookState(uid: string) {
+export function useWorkbookState(uid: string | null) {
   const [state, setState] = useState<WorkbookState>(DEFAULT_STATE);
   const [loading, setLoading] = useState(true);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -56,6 +56,7 @@ export function useWorkbookState(uid: string) {
     lastSyncedRef.current = '';
     setState(DEFAULT_STATE);
     if (!uid) {
+      setState(readLocalState());
       setLoading(false);
       return;
     }
@@ -114,8 +115,7 @@ export function useWorkbookState(uid: string) {
   const persistState = useCallback((updater: (prev: WorkbookState) => WorkbookState) => {
     setState((prev) => {
       const next = updater(prev);
-      if (uid) {
-        try { localStorage.setItem(`workbook_mvp_v1_${uid}`, JSON.stringify(next)); } catch {
+      try { localStorage.setItem(uid ? `workbook_mvp_v1_${uid}` : LEGACY_STORAGE_KEY, JSON.stringify(next)); } catch {
           showToast('Не вдалося створити локальну резервну копію даних.');
         }
       }
