@@ -6,7 +6,20 @@
 
 У Firebase Console відкрийте **Authentication → Sign-in method** та увімкніть:
 - **Google**;
+- **GitHub** (див. розділ 1a нижче);
 - **Email/Password**.
+
+У **Authentication → Settings → User account linking** залиште **Link accounts that use the same email** («один акаунт на один email»). Тоді, якщо людина спершу входила через Google, а потім натисне GitHub з тією самою адресою, сайт попросить увійти через Google і автоматично прив’яже GitHub до того самого кабінету.
+
+### 1a. Налаштування входу через GitHub
+
+1. У Firebase Console: **Authentication → Sign-in method → Add new provider → GitHub**. Скопіюйте **Authorization callback URL** — він має вигляд `https://workbooks-68cf7.firebaseapp.com/__/auth/handler`.
+2. На GitHub: **Settings → Developer settings → OAuth Apps → New OAuth App**:
+   - *Application name*: `Sensum`;
+   - *Homepage URL*: `https://wb-zeta-pearl.vercel.app`;
+   - *Authorization callback URL*: URL із кроку 1.
+3. Натисніть **Register application**, потім **Generate a new client secret**.
+4. Поверніться у Firebase, вставте **Client ID** і **Client secret**, увімкніть перемикач **Enable** і натисніть **Save**.
 
 У **Authentication → Settings → Authorized domains** перевірте, що додані:
 - `wb-zeta-pearl.vercel.app`;
@@ -41,6 +54,23 @@ npm run build
 ```
 
 За потреби закомітьте оновлений `package-lock.json`.
+
+## Особистий кабінет
+
+Після першого входу (Google, GitHub або email) сайт створює запис профілю:
+
+`users/{firebase-auth-uid}/profile` — ім’я, email, фото, способи входу (`providers`), дата створення (`createdAt`) і останнього входу (`lastLoginAt`).
+
+Після входу відкривається сторінка «Особистий кабінет» зі статистикою прогресу. Там же можна прив’язати другий спосіб входу (Google ↔ GitHub). Окремих змін у правилах бази не потрібно: вузол `users/{uid}` уже доступний лише власнику.
+
+## Локальне тестування з емуляторами
+
+```bash
+npx firebase-tools emulators:start --only auth,database
+VITE_USE_FIREBASE_EMULATORS=true npm run dev
+```
+
+Конфігурація емуляторів — у `firebase.json`. Без змінної `VITE_USE_FIREBASE_EMULATORS` сайт працює з реальним Firebase.
 
 ## Як зберігаються дані
 

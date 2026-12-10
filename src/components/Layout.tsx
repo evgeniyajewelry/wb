@@ -16,7 +16,7 @@ interface LayoutProps {
 }
 
 const MAIN_ITEMS: Array<{
-  id: Exclude<ViewRoute, 'reader' | 'workbooks' | 'workbook-1' | 'how-to' | 'account' | 'faq' | 'contacts'>;
+  id: Exclude<ViewRoute, 'reader' | 'workbook-1' | 'how-to' | 'account' | 'faq' | 'contacts'>;
   label: string;
   mobileLabel: string;
   icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;

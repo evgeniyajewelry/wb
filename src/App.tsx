@@ -12,11 +12,13 @@ import { WorkbookView } from './components/WorkbookView';
 import { WorkbooksView } from './components/WorkbooksView';
 import { CHAPTERS } from './data/chapters';
 import { useAuth } from './hooks/useAuth';
+import { useUserProfile } from './hooks/useUserProfile';
 import { useWorkbookState } from './hooks/useWorkbookState';
 import type { ViewRoute } from './types/workbook';
 
 export default function App() {
-  const { user, loading: authLoading, signInGoogle, signInEmail, signUpEmail, signOutUser } = useAuth();
+  const { user, loading: authLoading, revision, signInGoogle, signInGithub, signInEmail, signUpEmail, linkProvider, signOutUser } = useAuth();
+  const { profile, justCreated, error: profileError } = useUserProfile(user, revision);
   const {
     state, loading: progressLoading, toastMessage, donePagesCount, readyChaptersCount,
     completedReadyChaptersCount, touchChapter, setChapterPage, toggleChapterDone,
@@ -91,8 +93,37 @@ export default function App() {
         authLoading
           ? <section className="max-w-3xl mx-auto text-sm text-ink-muted">Перевіряємо обліковий запис…</section>
           : user
-            ? <AccountView email={user.email} displayName={user.displayName} onSignOut={() => { void signOutUser(); navigate('home'); }} />
-            : <AuthScreen onGoogle={signInGoogle} onEmailSignIn={signInEmail} onEmailSignUp={signUpEmail} />
+            ? (
+              <AccountView
+                uid={user.uid}
+                email={user.email}
+                displayName={user.displayName}
+                photoURL={user.photoURL}
+                linkedProviders={user.providerData.map((info) => info.providerId)}
+                profile={profile}
+                justCreated={justCreated}
+                profileError={profileError}
+                stats={{
+                  donePages: donePagesCount,
+                  completedChapters: completedReadyChaptersCount,
+                  totalChapters: readyChaptersCount,
+                  reflections: state.reflections.length,
+                  sessions: state.sessions.length,
+                  xp: state.xp,
+                }}
+                onLinkProvider={linkProvider}
+                onContinue={handleQuickRead}
+                onSignOut={() => { void signOutUser(); navigate('home'); }}
+              />
+            )
+            : (
+              <AuthScreen
+                onGoogle={signInGoogle}
+                onGithub={signInGithub}
+                onEmailSignIn={signInEmail}
+                onEmailSignUp={signUpEmail}
+              />
+            )
       )}
       {currentView === 'faq' && <HelpView category="faq" />}
       {currentView === 'contacts' && <HelpView category="contacts" />}
