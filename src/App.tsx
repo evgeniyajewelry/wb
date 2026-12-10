@@ -82,7 +82,7 @@ export default function App() {
       {currentView === 'workbooks' && <WorkbooksView onOpenFirstWorkbook={() => navigate('workbook-1')} />}
       {currentView === 'workbook-1' && <WorkbookView state={state} onOpenChapter={openChapter} user={user ? { uid: user.uid, displayName: user.displayName } : null} hasCompletedExercise={hasCompletedExercise} onGoToAccount={() => navigate('account')} />}
       {currentView === 'reader' && activeChapter && <ReaderView chapter={activeChapter} state={state} onBackToWorkbook={() => navigate('workbook-1')} onOpenChapter={openChapter} onPageChange={setChapterPage} onToggleChapterDone={toggleChapterDone} onCompleteExercise={completeExercise} onSaveDraft={saveDraft} onSaveReflection={saveReflection} onLogSession={logPracticeSession} />}
-      {currentView === 'reader' && !activeChapter && <WorkbookView state={state} onOpenChapter={openChapter} />}
+      {currentView === 'reader' && !activeChapter && <WorkbookView state={state} onOpenChapter={openChapter} user={user ? { uid: user.uid, displayName: user.displayName } : null} hasCompletedExercise={hasCompletedExercise} onGoToAccount={() => navigate('account')} />}
       {currentView === 'practices' && <PracticesView state={state} onOpenChapter={openChapter} onLogSession={logPracticeSession} />}
       {currentView === 'progress' && <ProgressView state={state} donePagesCount={donePagesCount} readyChaptersCount={readyChaptersCount} completedReadyChaptersCount={completedReadyChaptersCount} onOpenChapter={openChapter} />}
       {currentView === 'reflections' && <ReflectionsView reflections={state.reflections} onDeleteReflection={deleteReflection} onOpenChapter={openChapter} onGoToWorkbook={() => navigate('workbook-1')} />}
