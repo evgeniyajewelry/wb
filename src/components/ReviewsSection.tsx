@@ -24,20 +24,21 @@ function ReviewCard({
   const [commentsOpen, setCommentsOpen] = useState(false);
   const [commentText, setCommentText] = useState('');
   const [commentAnonymous, setCommentAnonymous] = useState(false);
+  const [commentAuthorName, setCommentAuthorName] = useState(displayName === 'Читач Sensum' ? '' : displayName);
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState('');
 
   useEffect(() => subscribeToPublicComments(review.id, setComments), [review.id]);
 
   const sendComment = async () => {
-    if (!user || commentText.trim().length < 3 || sending) return;
+    if (!user || commentText.trim().length < 3 || (!commentAnonymous && commentAuthorName.trim().length < 2) || sending) return;
     setSending(true);
     setNotice('');
     try {
       await submitReviewComment({
         uid: user.uid,
         reviewId: review.id,
-        authorName: displayName,
+        authorName: commentAnonymous ? 'Анонімний читач' : commentAuthorName.trim(),
         anonymous: commentAnonymous,
         text: commentText,
       });
@@ -82,12 +83,13 @@ function ReviewCard({
           {user ? (
             <div className="space-y-2">
               <textarea value={commentText} onChange={(event) => setCommentText(event.target.value)} rows={2} maxLength={500} placeholder="Напиши коментар…" className="w-full rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-sage" />
+              {!commentAnonymous && <input value={commentAuthorName} onChange={(event) => setCommentAuthorName(event.target.value)} maxLength={40} placeholder="Твоє ім’я для відображення" className="w-full rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-sage" />}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <label className="inline-flex items-center gap-2 text-xs text-ink-muted">
                   <input type="checkbox" checked={commentAnonymous} onChange={(event) => setCommentAnonymous(event.target.checked)} />
                   Анонімно
                 </label>
-                <button type="button" onClick={() => void sendComment()} disabled={commentText.trim().length < 3 || sending} className="inline-flex items-center gap-2 rounded-lg bg-sage px-3 py-2 text-xs font-medium text-white disabled:opacity-50">
+                <button type="button" onClick={() => void sendComment()} disabled={commentText.trim().length < 3 || (!commentAnonymous && commentAuthorName.trim().length < 2) || sending} className="inline-flex items-center gap-2 rounded-lg bg-sage px-3 py-2 text-xs font-medium text-white disabled:opacity-50">
                   <Send className="w-3.5 h-3.5" /> Надіслати
                 </button>
               </div>
@@ -115,6 +117,7 @@ export function ReviewsSection({
   const [rating, setRating] = useState(5);
   const [text, setText] = useState('');
   const [anonymous, setAnonymous] = useState(false);
+  const [authorName, setAuthorName] = useState(user?.displayName?.trim() ?? '');
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState('');
 
@@ -124,8 +127,12 @@ export function ReviewsSection({
     : 0;
   const displayName = user?.displayName?.trim() || 'Читач Sensum';
 
+  useEffect(() => {
+    if (user?.displayName?.trim()) setAuthorName(user.displayName.trim());
+  }, [user?.displayName]);
+
   const sendReview = async () => {
-    if (!user || !hasCompletedExercise || ownReview || text.trim().length < 20 || sending) return;
+    if (!user || !hasCompletedExercise || ownReview || text.trim().length < 20 || (!anonymous && authorName.trim().length < 2) || sending) return;
     setSending(true);
     setNotice('');
     try {
@@ -133,7 +140,7 @@ export function ReviewsSection({
         uid: user.uid,
         workbookId,
         workbookTitle,
-        authorName: displayName,
+        authorName: anonymous ? 'Анонімний читач' : authorName.trim(),
         anonymous,
         rating,
         text,
@@ -216,12 +223,16 @@ export function ReviewsSection({
               <textarea value={text} onChange={(event) => setText(event.target.value)} rows={4} minLength={20} maxLength={1500} placeholder="Що було корисним? Які відкриття ти зробив(-ла)? Що змінилося після роботи з воркбуком?" className="mt-2 w-full rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-sage" />
               <span className="mt-1 block text-xs font-normal text-ink-muted">{text.trim().length}/1500 символів · щонайменше 20</span>
             </label>
+            {!anonymous && <label className="block text-sm font-medium text-ink">
+              Ім’я для відображення
+              <input value={authorName} onChange={(event) => setAuthorName(event.target.value)} maxLength={40} placeholder="Як до тебе звертатися?" className="mt-2 w-full rounded-lg border border-line bg-canvas px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-sage" />
+            </label>}
             <label className="inline-flex items-center gap-2 text-sm text-ink-muted">
               <input type="checkbox" checked={anonymous} onChange={(event) => setAnonymous(event.target.checked)} />
               Опублікувати анонімно
             </label>
             <div className="flex flex-wrap items-center gap-3">
-              <button type="button" onClick={() => void sendReview()} disabled={text.trim().length < 20 || sending} className="inline-flex items-center gap-2 rounded-lg bg-sage px-5 py-3 text-sm font-medium text-white hover:bg-sage-hover disabled:opacity-50">
+              <button type="button" onClick={() => void sendReview()} disabled={text.trim().length < 20 || (!anonymous && authorName.trim().length < 2) || sending} className="inline-flex items-center gap-2 rounded-lg bg-sage px-5 py-3 text-sm font-medium text-white hover:bg-sage-hover disabled:opacity-50">
                 <Send className="h-4 w-4" /> {sending ? 'Надсилаємо…' : 'Надіслати на модерацію'}
               </button>
               <span className="text-xs text-ink-muted">Публікація після ручної перевірки.</span>
