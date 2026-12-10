@@ -5,7 +5,7 @@ import { DEMO_REVIEW_NOTICE, DEMO_REVIEWS } from '../data/demoReviews';
 export function ReviewsPreview() {
   const { reviews, loading, error } = usePublicReviews();
   const latest = reviews.slice(0, 3);
-  const showingDemo = !loading && !error && latest.length === 0;
+  const showingDemo = !loading && latest.length === 0;
   const displayed = showingDemo ? DEMO_REVIEWS.slice(0, 3) : latest;
 
   return (
@@ -20,10 +20,13 @@ export function ReviewsPreview() {
 
       {loading ? (
         <p className="text-sm text-ink-muted">Завантажуємо відгуки…</p>
-      ) : error ? (
-        <p className="text-sm text-ink-muted">{error}</p>
       ) : (
         <div className="space-y-3">
+          {error && (
+            <p className="text-xs text-ink-muted">
+              Не вдалося завантажити реальні відгуки. Нижче показані демонстраційні приклади.
+            </p>
+          )}
           {showingDemo && (
             <p className="rounded-lg border border-dashed border-line bg-canvas px-4 py-3 text-xs text-ink-muted">
               Приклади оформлення відгуків · {DEMO_REVIEW_NOTICE}
