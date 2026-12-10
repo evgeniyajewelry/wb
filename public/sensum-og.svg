@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8f2e9"/><stop offset="1" stop-color="#e8dfd1"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#173d32"/><stop offset="1" stop-color="#0d2923"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="1200" height="630" rx="36" fill="url(#bg)"/>
+<path d="M760 0H1200V630H930C830 520 790 390 760 260C740 150 730 70 760 0Z" fill="#173d32"/>
+<path d="M0 520C120 485 180 545 250 630H0Z" fill="#214c3f" opacity=".9"/>
+<circle cx="1090" cy="65" r="180" fill="#456c59" opacity=".28"/>
+<g fill="#173d32">
+ <rect x="76" y="76" width="74" height="74" rx="22"/>
+ <path d="M113 91L119 111L139 117L119 123L113 143L107 123L87 117L107 111Z" fill="#f8f2e9"/>
+ <text x="171" y="132" font-family="Arial,sans-serif" font-size="58" font-weight="700" letter-spacing="-2">Sensum</text>
+ <text x="76" y="278" font-family="Arial,sans-serif" font-size="64" font-weight="700">Воркбуки</text>
+ <text x="76" y="350" font-family="Arial,sans-serif" font-size="53" font-weight="600">для усвідомленого</text>
+ <text x="76" y="414" font-family="Arial,sans-serif" font-size="53" font-weight="600">життя <tspan fill="#668777">♡</tspan></text>
+ <text x="78" y="482" font-family="Arial,sans-serif" font-size="30" fill="#33483f">Плануй. Розвивайся. Дій.</text>
+</g>
+<g transform="translate(760 330) rotate(-8)">
+ <rect x="28" y="30" width="330" height="210" rx="18" fill="#000" opacity=".16" filter="url(#shadow)"/>
+ <rect x="0" y="0" width="330" height="210" rx="14" fill="url(#green)"/>
+ <path d="M26 0V210" stroke="#729080" stroke-width="3" opacity=".55"/>
+ <path d="M165 48L174 78L204 87L174 96L165 126L156 96L126 87L156 78Z" fill="#f5eee3"/>
+ <text x="165" y="166" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-style="italic" fill="#f5eee3">Sensum</text>
+ <text x="165" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" letter-spacing="5" fill="#d8dfd5">WORKBOOK</text>
+</g>
+<g transform="translate(880 110)">
+ <ellipse cx="100" cy="115" rx="85" ry="16" fill="#000" opacity=".12" filter="url(#shadow)"/>
+ <path d="M35 30H165L153 118Q100 144 47 118Z" fill="#f5eee3" stroke="#d5c8b7" stroke-width="4"/>
+ <path d="M165 48Q220 42 211 92Q205 123 157 110" fill="none" stroke="#f5eee3" stroke-width="18"/>
+ <ellipse cx="100" cy="30" rx="65" ry="18" fill="#e7d8c5"/>
+ <ellipse cx="100" cy="32" rx="54" ry="12" fill="#9b6a45"/>
+</g>
+<g fill="#f5eee3" opacity=".8"><circle cx="1080" cy="270" r="5"/><circle cx="1130" cy="320" r="3"/><path d="M1030 230l7 18 18 7-18 7-7 18-7-18-18-7 18-7z"/></g>
+<g font-family="Arial,sans-serif" font-size="20" fill="#f8f2e9"><text x="800" y="570">Практичні інструменти для змін</text></g>
+</svg>
