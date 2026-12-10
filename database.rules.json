@@ -7,6 +7,34 @@
         ".read": "auth !== null && auth.uid === $uid",
         ".write": "auth !== null && auth.uid === $uid"
       }
+    },
+    "reviewSubmissions": {
+      "$uid": {
+        ".read": "auth !== null && auth.uid === $uid",
+        "$workbookId": {
+          ".write": "auth !== null && auth.uid === $uid && !data.exists() && newData.child('userId').val() === auth.uid && newData.child('workbookId').val() === $workbookId && newData.child('status').val() === 'pending' && newData.child('rating').isNumber() && newData.child('rating').val() >= 1 && newData.child('rating').val() <= 5 && newData.child('text').isString() && newData.child('text').val().length >= 20 && newData.child('text').val().length <= 1500 && newData.child('anonymous').isBoolean()",
+          ".validate": "newData.hasChildren(['userId', 'workbookId', 'workbookTitle', 'authorName', 'anonymous', 'rating', 'text', 'status', 'createdAt'])"
+        }
+      }
+    },
+    "commentSubmissions": {
+      "$uid": {
+        ".read": "auth !== null && auth.uid === $uid",
+        "$reviewId": {
+          "$commentId": {
+            ".write": "auth !== null && auth.uid === $uid && !data.exists() && root.child('publicReviews').child($reviewId).exists() && newData.child('userId').val() === auth.uid && newData.child('reviewId').val() === $reviewId && newData.child('status').val() === 'pending' && newData.child('text').isString() && newData.child('text').val().length >= 3 && newData.child('text').val().length <= 500 && newData.child('anonymous').isBoolean()",
+            ".validate": "newData.hasChildren(['userId', 'reviewId', 'authorName', 'anonymous', 'text', 'status', 'createdAt'])"
+          }
+        }
+      }
+    },
+    "publicReviews": {
+      ".read": true,
+      ".write": false
+    },
+    "publicComments": {
+      ".read": true,
+      ".write": false
     }
   }
 }
