@@ -82,7 +82,7 @@ export function PracticesView({
 
       {/* Interactive Guided Timer Workbench */}
       {activePractice && (
-        <section className="bg-paper border border-line rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <section className="bg-paper border border-line rounded-2xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-7 space-y-2.5">
             <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
               <span>Таймер фокусу</span>
@@ -103,7 +103,7 @@ export function PracticesView({
               <button
                 type="button"
                 onClick={() => onOpenChapter(activePractice.chapter.number)}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-sage hover:text-sage-hover transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 min-h-11 text-sm font-medium text-sage hover:text-sage-hover transition-colors cursor-pointer"
               >
                 <span>Читати кроки вправи</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.8} />
@@ -192,18 +192,18 @@ export function PracticesView({
             return (
               <div
                 key={item.chapter.number}
-                className={`bg-paper border rounded-xl p-6 flex flex-col justify-between transition-colors ${
+                className={`bg-paper border rounded-xl p-5 sm:p-6 flex flex-col justify-between transition-colors ${
                   isSelected ? 'border-sage/70' : 'border-line'
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono tabular-nums font-medium text-ink">
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-ink-muted">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="font-mono tabular-nums font-medium text-ink whitespace-nowrap">
                         Розділ {String(item.chapter.number).padStart(2, '0')}
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span>{item.chapter.title}</span>
+                      <span className="truncate">{item.chapter.title}</span>
                     </div>
                     <span className="tabular-nums">{item.durationLabel}</span>
                   </div>
@@ -223,7 +223,7 @@ export function PracticesView({
                       setSelectedChapter(item.chapter.number);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors min-h-[38px] cursor-pointer ${
+                    className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors min-h-[44px] sm:min-h-[38px] cursor-pointer ${
                       isSelected
                         ? 'bg-sage-tint text-sage-ink'
                         : 'bg-parchment hover:bg-line text-ink'
@@ -241,7 +241,7 @@ export function PracticesView({
                     <button
                       type="button"
                       onClick={() => onOpenChapter(item.chapter.number)}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-sage hover:text-sage-hover transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 min-h-11 text-sm font-medium text-sage hover:text-sage-hover transition-colors cursor-pointer"
                     >
                       <span>Відкрити</span>
                       <ArrowRight className="w-4 h-4" strokeWidth={1.8} />

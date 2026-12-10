@@ -160,7 +160,7 @@ export function HomeView({
             <button
               type="button"
               onClick={() => onOpenChapter(lastChapter.number)}
-              className="inline-flex items-center gap-2 text-sm font-medium text-sage hover:text-sage-hover transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-2 min-h-11 text-sm font-medium text-sage hover:text-sage-hover transition-colors whitespace-nowrap cursor-pointer"
             >
               <span>Відкрити розділ</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.8} />

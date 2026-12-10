@@ -111,13 +111,61 @@ export function ProgressView({
 
       {/* Per-Chapter Table */}
       <section className="bg-paper border border-line rounded-xl overflow-hidden">
-        <div className="px-6 py-5 border-b border-line">
+        <div className="px-5 sm:px-6 py-5 border-b border-line">
           <h2 className="font-serif text-2xl font-semibold text-ink">
             Деталізація за розділами
           </h2>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile: compact list instead of a wide table */}
+        <ul className="sm:hidden divide-y divide-line">
+          {CHAPTERS.map((chapter) => {
+            const saved = state.pages[`ch${chapter.number}`];
+            const totalPages = getChapterPageCount(chapter);
+            const donePages = Array.isArray(saved?.completedPages) ? saved.completedPages.length : 0;
+            const reflCount = state.reflections.filter((r) => r.chapter === chapter.number).length;
+            const isDone = Boolean(saved?.chapterDone);
+            return (
+              <li key={chapter.number}>
+                <button
+                  type="button"
+                  onClick={() => onOpenChapter(chapter.number)}
+                  className="w-full flex items-center gap-3 px-5 py-3.5 text-left active:bg-canvas/70 transition-colors cursor-pointer"
+                >
+                  <span className="font-mono text-xs text-ink-muted tabular-nums shrink-0 w-5">
+                    {String(chapter.number).padStart(2, '0')}
+                  </span>
+                  <span className="flex-1 min-w-0">
+                    <span className="block font-medium text-sm text-ink leading-snug">{chapter.title}</span>
+                    <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
+                      {isDone ? (
+                        <span className="inline-flex items-center gap-1 font-medium text-sage-ink">
+                          <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
+                          Завершено
+                        </span>
+                      ) : chapter.status === 'development' ? (
+                        <span className="text-amber-warm">На доопрацюванні</span>
+                      ) : (
+                        <span className="text-ink-muted">Доступний</span>
+                      )}
+                      <span className="text-ink-muted" aria-hidden="true">·</span>
+                      <span className="font-mono text-ink-muted tabular-nums">{donePages}/{totalPages} стор.</span>
+                      {reflCount > 0 && (
+                        <>
+                          <span className="text-ink-muted" aria-hidden="true">·</span>
+                          <span className="text-ink-muted tabular-nums">рефлексій: {reflCount}</span>
+                        </>
+                      )}
+                    </span>
+                  </span>
+                  <ArrowRight className="w-4 h-4 shrink-0 text-sage" strokeWidth={1.8} />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="hidden sm:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-line text-xs text-ink-muted bg-canvas/50">

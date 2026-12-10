@@ -56,14 +56,14 @@ export function WorkbookView({ state, onOpenChapter, user, hasCompletedExercise,
           <div
             role="tablist"
             aria-label="Фільтр розділів"
-            className="inline-flex items-center p-1 rounded-lg bg-parchment border border-line"
+            className="flex sm:inline-flex items-center p-1 rounded-lg bg-parchment border border-line overflow-x-auto no-scrollbar"
           >
             <button
               type="button"
               role="tab"
               aria-selected={filter === 'all'}
               onClick={() => setFilter('all')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`flex-1 sm:flex-none px-3 py-1.5 min-h-[40px] sm:min-h-0 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 filter === 'all'
                   ? 'bg-paper text-ink shadow-xs'
                   : 'text-ink-muted hover:text-ink'
@@ -76,7 +76,7 @@ export function WorkbookView({ state, onOpenChapter, user, hasCompletedExercise,
               role="tab"
               aria-selected={filter === 'ready'}
               onClick={() => setFilter('ready')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`flex-1 sm:flex-none px-3 py-1.5 min-h-[40px] sm:min-h-0 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 filter === 'ready'
                   ? 'bg-paper text-ink shadow-xs'
                   : 'text-ink-muted hover:text-ink'
@@ -89,7 +89,7 @@ export function WorkbookView({ state, onOpenChapter, user, hasCompletedExercise,
               role="tab"
               aria-selected={filter === 'development'}
               onClick={() => setFilter('development')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`flex-1 sm:flex-none px-3 py-1.5 min-h-[40px] sm:min-h-0 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 filter === 'development'
                   ? 'bg-paper text-ink shadow-xs'
                   : 'text-ink-muted hover:text-ink'
@@ -111,7 +111,7 @@ export function WorkbookView({ state, onOpenChapter, user, hasCompletedExercise,
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Пошук розділу…"
               aria-label="Пошук розділу за назвою або текстом"
-              className="w-full sm:w-52 pl-9 pr-3 py-2 text-sm rounded-lg bg-paper border border-line text-ink placeholder:text-ink-muted/75 focus:outline-none focus:border-sage"
+              className="w-full sm:w-52 pl-9 pr-3 py-2 min-h-[44px] sm:min-h-0 text-sm rounded-lg bg-paper border border-line text-ink placeholder:text-ink-muted/75 focus:outline-none focus:border-sage"
             />
           </div>
         </div>

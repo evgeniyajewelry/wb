@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type TouchEvent as ReactTouchEvent } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -140,6 +140,26 @@ export function ReaderView({
       onPageChange(chapter.number, currentPage + 1, currentPage);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  };
+
+  const touchStart = useRef<{ x: number; y: number; t: number } | null>(null);
+
+  const handleTouchStart = (event: ReactTouchEvent) => {
+    const touch = event.touches[0];
+    touchStart.current = { x: touch.clientX, y: touch.clientY, t: Date.now() };
+  };
+
+  const handleTouchEnd = (event: ReactTouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+    if (window.getSelection()?.toString()) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Date.now() - start.t > 700 || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2) return;
+    if (dx < 0) handleNextPage();
+    else handlePrevPage();
   };
 
   const handlePrevPage = () => {
@@ -310,7 +330,7 @@ export function ReaderView({
             type="button"
             onClick={() => onCompleteExercise(chapter.number)}
             disabled={(saved.completedExercises ?? []).includes(`chapter-${chapter.number}-exercise-1`)}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-sage px-4 py-2.5 text-sm font-medium text-white hover:bg-sage-hover disabled:bg-sage-tint disabled:text-sage-ink disabled:cursor-default"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-sage px-4 py-2.5 min-h-[44px] text-sm font-medium text-white hover:bg-sage-hover disabled:bg-sage-tint disabled:text-sage-ink disabled:cursor-default"
           >
             <CheckCircle2 className="h-4 w-4" />
             {(saved.completedExercises ?? []).includes(`chapter-${chapter.number}-exercise-1`) ? 'Вправу виконано' : 'Я виконав(-ла) вправу'}
@@ -319,17 +339,25 @@ export function ReaderView({
       )}
 
       {/* Main Reading Sheet */}
-      <article className="bg-paper border border-line rounded-2xl p-6 sm:p-10">
+      <article
+        className="bg-paper border border-line rounded-2xl px-5 py-6 sm:p-10"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
         <ChapterContent paragraphs={slice} isFirstPage={currentPage === 0} />
 
         {/* Pagination Controls */}
-        <div className="mt-9 pt-6 border-t border-line flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-8 sm:mt-9 pt-5 sm:pt-6 border-t border-line flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
+          <p className="sm:hidden text-center text-xs text-ink-muted tabular-nums">
+            Сторінка {currentPage + 1} із {pageCount}{pageCount > 1 ? ' · гортай свайпом' : ''}
+          </p>
           <div className="flex items-center gap-2.5">
             <button
               type="button"
               disabled={currentPage === 0}
               onClick={handlePrevPage}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-line bg-paper text-sm font-medium text-ink hover:bg-canvas disabled:opacity-40 disabled:cursor-not-allowed transition-colors min-h-[44px] cursor-pointer"
+              aria-label="Попередня сторінка"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-line bg-paper text-sm font-medium text-ink hover:bg-canvas disabled:opacity-40 disabled:cursor-not-allowed transition-colors min-h-[44px] cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" strokeWidth={1.8} />
               <span>Назад</span>
@@ -338,7 +366,7 @@ export function ReaderView({
               type="button"
               disabled={currentPage >= pageCount - 1}
               onClick={handleNextPage}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-sage hover:bg-sage-hover text-white text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed transition-colors min-h-[44px] cursor-pointer"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-sage hover:bg-sage-hover text-white text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed transition-colors min-h-[44px] cursor-pointer"
             >
               <span>Наступна сторінка</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.8} />
@@ -348,7 +376,7 @@ export function ReaderView({
           <button
             type="button"
             onClick={() => onToggleChapterDone(chapter.number, currentPage)}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors min-h-[44px] cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors min-h-[44px] cursor-pointer ${
               saved.chapterDone
                 ? 'bg-sage-tint text-sage-ink border border-sage/30 hover:bg-sage-tint/80'
                 : 'bg-parchment text-ink hover:bg-line'
@@ -365,7 +393,7 @@ export function ReaderView({
       </article>
 
       {/* Reflection Composer */}
-      <section className="bg-paper border border-line rounded-2xl p-6 sm:p-8">
+      <section className="bg-paper border border-line rounded-2xl px-5 py-6 sm:p-8">
         <h2 className="font-serif text-2xl font-semibold text-ink">
           Твоя рефлексія
         </h2>
@@ -386,14 +414,14 @@ export function ReaderView({
           <button
             type="button"
             onClick={handleSaveReflection}
-            className="px-5 py-2.5 rounded-lg bg-sage hover:bg-sage-hover text-white text-sm font-medium transition-colors min-h-[44px] cursor-pointer"
+            className="flex-1 sm:flex-none px-5 py-2.5 rounded-lg bg-sage hover:bg-sage-hover text-white text-sm font-medium transition-colors min-h-[44px] cursor-pointer whitespace-nowrap"
           >
             Зберегти рефлексію
           </button>
           <button
             type="button"
             onClick={() => onSaveDraft(chapter.number, currentPage, reflectionInput)}
-            className="px-4 py-2.5 rounded-lg bg-parchment hover:bg-line text-ink text-sm font-medium transition-colors min-h-[44px] cursor-pointer"
+            className="flex-1 sm:flex-none px-4 py-2.5 rounded-lg bg-parchment hover:bg-line text-ink text-sm font-medium transition-colors min-h-[44px] cursor-pointer whitespace-nowrap"
           >
             Зберегти чернетку
           </button>
@@ -429,10 +457,10 @@ export function ReaderView({
           <button
             type="button"
             onClick={() => onOpenChapter(prevChapter.number)}
-            className="inline-flex items-center gap-2 text-sm text-ink-muted hover:text-ink transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 min-h-11 text-sm text-ink-muted hover:text-ink transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 shrink-0" strokeWidth={1.8} />
-            <span className="truncate max-w-[200px] sm:max-w-xs">
+            <span className="truncate max-w-[34vw] sm:max-w-xs">
               Розділ {prevChapter.number}: {prevChapter.title}
             </span>
           </button>
@@ -444,9 +472,9 @@ export function ReaderView({
           <button
             type="button"
             onClick={() => onOpenChapter(nextChapter.number)}
-            className="inline-flex items-center gap-2 text-sm text-ink-muted hover:text-ink transition-colors cursor-pointer text-right"
+            className="inline-flex items-center gap-2 min-h-11 text-sm text-ink-muted hover:text-ink transition-colors cursor-pointer text-right"
           >
-            <span className="truncate max-w-[200px] sm:max-w-xs">
+            <span className="truncate max-w-[34vw] sm:max-w-xs">
               Розділ {nextChapter.number}: {nextChapter.title}
             </span>
             <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.8} />

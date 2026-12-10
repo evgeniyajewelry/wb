@@ -94,7 +94,7 @@ export function WorkbooksView({ onOpenFirstWorkbook }: WorkbooksViewProps) {
             </div>
             <div className="mt-auto pt-1">
               {workbook.available ? (
-                <button type="button" onClick={onOpenFirstWorkbook} className="inline-flex items-center gap-2 text-sm font-medium text-sage hover:text-sage-hover transition-colors cursor-pointer">
+                <button type="button" onClick={onOpenFirstWorkbook} className="inline-flex items-center gap-2 min-h-11 text-sm font-medium text-sage hover:text-sage-hover transition-colors cursor-pointer">
                   Відкрити воркбук <ArrowRight className="w-4 h-4" strokeWidth={1.8} />
                 </button>
               ) : (

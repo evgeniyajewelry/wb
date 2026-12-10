@@ -60,8 +60,8 @@ export function AuthScreen({ onGoogle, onGithub, onEmailSignIn, onEmailSignUp }:
   };
 
   return (
-    <main className="min-h-screen bg-canvas text-ink flex items-center justify-center px-5 py-12">
-      <section className="w-full max-w-md rounded-2xl border border-line bg-paper p-7 sm:p-9 shadow-sm">
+    <main className="sm:min-h-[70vh] bg-canvas text-ink flex items-start sm:items-center justify-center px-0 sm:px-5 py-2 sm:py-12">
+      <section className="w-full max-w-md rounded-2xl border border-line bg-paper p-5 sm:p-9 shadow-sm">
         <div className="flex justify-center mb-5">
           <div className="h-14 w-14 rounded-2xl bg-sage-tint text-sage-ink flex items-center justify-center">
             <BookOpen className="h-7 w-7" strokeWidth={1.6} />
@@ -90,7 +90,7 @@ export function AuthScreen({ onGoogle, onGithub, onEmailSignIn, onEmailSignUp }:
 
         <form onSubmit={submit} className="space-y-4">
           <label className="block"><span className="block text-sm font-medium mb-1.5">Електронна пошта</span><span className="relative block"><Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted"/><input type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" className="w-full h-11 rounded-lg border border-line bg-canvas pl-10 pr-3 text-sm outline-none focus:ring-2 focus:ring-sage/30"/></span></label>
-          <label className="block"><span className="block text-sm font-medium mb-1.5">Пароль</span><span className="relative block"><LockKeyhole className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted"/><input type={showPassword ? 'text' : 'password'} required minLength={6} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={password} onChange={e => setPassword(e.target.value)} placeholder="Щонайменше 6 символів" className="w-full h-11 rounded-lg border border-line bg-canvas pl-10 pr-11 text-sm outline-none focus:ring-2 focus:ring-sage/30"/><button type="button" aria-label={showPassword ? 'Приховати пароль' : 'Показати пароль'} onClick={() => setShowPassword(v => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted">{showPassword ? <EyeOff className="w-4 h-4"/> : <Eye className="w-4 h-4"/>}</button></span></label>
+          <label className="block"><span className="block text-sm font-medium mb-1.5">Пароль</span><span className="relative block"><LockKeyhole className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted"/><input type={showPassword ? 'text' : 'password'} required minLength={6} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={password} onChange={e => setPassword(e.target.value)} placeholder="Щонайменше 6 символів" className="w-full h-11 rounded-lg border border-line bg-canvas pl-10 pr-11 text-sm outline-none focus:ring-2 focus:ring-sage/30"/><button type="button" aria-label={showPassword ? 'Приховати пароль' : 'Показати пароль'} onClick={() => setShowPassword(v => !v)} className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 text-ink-muted">{showPassword ? <EyeOff className="w-4 h-4"/> : <Eye className="w-4 h-4"/>}</button></span></label>
           {error && <p role="alert" className="text-sm text-danger">{error}</p>}
           <button type="submit" disabled={busy} className="w-full min-h-12 rounded-lg bg-sage text-white hover:bg-sage-hover disabled:opacity-60 font-medium transition-colors">{busy ? 'Зачекайте…' : mode === 'login' ? 'Увійти' : 'Створити акаунт'}</button>
         </form>
