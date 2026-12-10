@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  CheckCircle2,
   Pause,
   Play,
   RotateCcw,
@@ -28,6 +29,7 @@ interface ReaderViewProps {
     markPageIndexComplete?: number
   ) => void;
   onToggleChapterDone: (chapterNumber: number, currentPageIndex?: number) => void;
+  onCompleteExercise: (chapterNumber: number) => void;
   onSaveDraft: (chapterNumber: number, page: number, draft: string) => void;
   onSaveReflection: (
     chapterNumber: number,
@@ -45,6 +47,7 @@ export function ReaderView({
   onOpenChapter,
   onPageChange,
   onToggleChapterDone,
+  onCompleteExercise,
   onSaveDraft,
   onSaveReflection,
   onLogSession,
@@ -295,6 +298,24 @@ export function ReaderView({
           Цей матеріал ще потребує доопрацювання або повного цифрового розбиття. Доступний
           вміст наведено без вигадування відсутніх частин.
         </div>
+      )}
+
+      {practiceMeta && (
+        <section className="rounded-xl border border-line bg-paper p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p className="text-sm font-semibold text-ink">Практична вправа</p>
+            <p className="mt-1 text-xs text-ink-muted">Після виконання вправи познач її, щоб відкрити можливість залишити відгук про воркбук.</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onCompleteExercise(chapter.number)}
+            disabled={(saved.completedExercises ?? []).includes(`chapter-${chapter.number}-exercise-1`)}
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-sage px-4 py-2.5 text-sm font-medium text-white hover:bg-sage-hover disabled:bg-sage-tint disabled:text-sage-ink disabled:cursor-default"
+          >
+            <CheckCircle2 className="h-4 w-4" />
+            {(saved.completedExercises ?? []).includes(`chapter-${chapter.number}-exercise-1`) ? 'Вправу виконано' : 'Я виконав(-ла) вправу'}
+          </button>
+        </section>
       )}
 
       {/* Main Reading Sheet */}
