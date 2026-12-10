@@ -5,7 +5,6 @@ export type ReviewStatus = 'pending' | 'approved' | 'rejected';
 
 export interface WorkbookReview {
   id: string;
-  userId: string;
   workbookId: string;
   workbookTitle: string;
   authorName: string;
@@ -18,7 +17,6 @@ export interface WorkbookReview {
 
 export interface ReviewComment {
   id: string;
-  userId: string;
   authorName: string;
   anonymous: boolean;
   text: string;
