@@ -1,14 +1,18 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, Check, Search } from 'lucide-react';
 import { CHAPTERS, getChapterExcerpt, getChapterPageCount } from '../data/chapters';
+import { ReviewsSection } from './ReviewsSection';
 import type { ChapterFilter, WorkbookState } from '../types/workbook';
 
 interface WorkbookViewProps {
   state: WorkbookState;
   onOpenChapter: (chapterNumber: number) => void;
+  user: { uid: string; displayName: string | null } | null;
+  hasCompletedExercise: boolean;
+  onGoToAccount: () => void;
 }
 
-export function WorkbookView({ state, onOpenChapter }: WorkbookViewProps) {
+export function WorkbookView({ state, onOpenChapter, user, hasCompletedExercise, onGoToAccount }: WorkbookViewProps) {
   const [filter, setFilter] = useState<ChapterFilter>('all');
   const [query, setQuery] = useState('');
 
@@ -204,6 +208,9 @@ export function WorkbookView({ state, onOpenChapter }: WorkbookViewProps) {
           })}
         </div>
       )}
+      <div className="pt-8 border-t border-line">
+        <ReviewsSection workbookId="workbook-1" workbookTitle="Підсвідомість може все" user={user} hasCompletedExercise={hasCompletedExercise} onGoToAccount={onGoToAccount} />
+      </div>
     </div>
   );
 }
