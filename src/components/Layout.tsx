@@ -299,7 +299,7 @@ export function Layout({
       )}
 
       {toastMessage && (
-        <div role="status" aria-live="polite" className="fixed bottom-safe-nav left-1/2 -translate-x-1/2 z-40 px-4 py-2.5 rounded-lg bg-ink text-white text-sm font-medium shadow-md max-w-[90vw] text-center">
+        <div role="status" aria-live="polite" className="fixed bottom-safe-nav left-1/2 -translate-x-1/2 z-40 px-4 py-2.5 rounded-lg bg-ink text-canvas text-sm font-medium shadow-md max-w-[90vw] text-center">
           {toastMessage}
         </div>
       )}
