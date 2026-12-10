@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { LockKeyhole, MessageCircle, Send, Star } from 'lucide-react';
 import { useOwnReview, usePublicReviews, submitReview } from '../hooks/useReviews';
 import { subscribeToPublicComments, submitReviewComment, type ReviewComment, type WorkbookReview } from '../lib/reviews';
+import { DEMO_REVIEW_NOTICE, DEMO_REVIEWS } from '../data/demoReviews';
 
 interface ReviewsSectionProps {
   workbookId: string;
@@ -173,10 +174,28 @@ export function ReviewsSection({
           {workbookReviews.map((review) => <ReviewCard key={review.id} review={review} user={user} displayName={displayName} />)}
         </div>
       ) : (
-        <div className="rounded-xl border border-line bg-paper p-6 text-center">
-          <MessageCircle className="mx-auto mb-2 h-6 w-6 text-sage" />
-          <p className="font-serif text-xl font-semibold text-ink">Будь першим, хто поділиться враженнями</p>
-          <p className="mt-1 text-sm text-ink-muted">Тут з’являться відгуки читачів після модерації.</p>
+        <div className="space-y-3">
+          <p className="rounded-lg border border-dashed border-line bg-canvas px-4 py-3 text-xs text-ink-muted">
+            Нижче — приклади того, як виглядатимуть відгуки. {DEMO_REVIEW_NOTICE}
+          </p>
+          {DEMO_REVIEWS.filter((review) => review.workbookTitle === workbookTitle).slice(0, 3).map((review) => (
+            <article key={review.id} className="rounded-xl border border-dashed border-line bg-paper p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-sm font-semibold text-ink">{review.authorName} <span className="ml-1 text-[10px] font-normal uppercase tracking-wide text-ink-muted">Приклад</span></p>
+                <div className="flex items-center gap-1 text-amber-warm" aria-label={`Демонстраційна оцінка: ${review.rating} з 5`}>
+                  {Array.from({ length: 5 }, (_, index) => (
+                    <Star key={index} className="h-3.5 w-3.5" fill={index < review.rating ? 'currentColor' : 'none'} />
+                  ))}
+                </div>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-ink">{review.text}</p>
+            </article>
+          ))}
+          <div className="rounded-xl border border-line bg-paper p-5 text-center">
+            <MessageCircle className="mx-auto mb-2 h-6 w-6 text-sage" />
+            <p className="font-serif text-lg font-semibold text-ink">Твій відгук може стати першим справжнім</p>
+            <p className="mt-1 text-sm text-ink-muted">Реальні відгуки з’являться тут після модерації.</p>
+          </div>
         </div>
       )}
 
