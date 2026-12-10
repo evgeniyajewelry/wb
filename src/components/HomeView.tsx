@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, BookOpen, Compass, PenLine, TrendingUp } from 'lucide-react';
 import heroDeskImg from '../assets/Image_i72suji72suji72s.jpg';
 import { CHAPTERS, getChapterExcerpt } from '../data/chapters';
+import { ReviewsPreview } from './ReviewsPreview';
 import type { ViewRoute, WorkbookState } from '../types/workbook';
 
 interface HomeViewProps {
@@ -220,6 +221,7 @@ export function HomeView({
         Зверни увагу: розділи 10 і 15, а також цифрове опрацювання 12–14 позначені як такі, що
         потребують доопрацювання. Вони не блокують доступ до інших матеріалів.
       </aside>
+      <div className="pt-8 border-t border-line"><ReviewsPreview /></div>
     </div>
   );
 }
