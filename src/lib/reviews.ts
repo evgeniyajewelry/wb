@@ -89,7 +89,12 @@ export async function submitReview(input: {
 }): Promise<void> {
   const reviewRef = ref(database, `reviewSubmissions/${input.uid}/${input.workbookId}`);
   await set(reviewRef, {
-    ...input,
+    userId: input.uid,
+    workbookId: input.workbookId,
+    workbookTitle: input.workbookTitle,
+    authorName: input.anonymous ? 'Анонімний читач' : input.authorName,
+    anonymous: input.anonymous,
+    rating: input.rating,
     text: input.text.trim(),
     status: 'pending',
     createdAt: Date.now(),
@@ -107,7 +112,7 @@ export async function submitReviewComment(input: {
   await set(commentRef, {
     userId: input.uid,
     reviewId: input.reviewId,
-    authorName: input.authorName,
+    authorName: input.anonymous ? 'Анонімний читач' : input.authorName,
     anonymous: input.anonymous,
     text: input.text.trim(),
     status: 'pending',
