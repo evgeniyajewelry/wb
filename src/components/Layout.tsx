@@ -160,6 +160,20 @@ export function Layout({
             >
               <Menu className="w-[18px] h-[18px]" strokeWidth={1.8} />
             </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('account')}
+              aria-label="Особистий кабінет"
+              title="Особистий кабінет"
+              aria-current={currentView === 'account' ? 'page' : undefined}
+              className={`inline-flex items-center justify-center w-10 h-10 rounded-full border transition-colors cursor-pointer ${
+                currentView === 'account'
+                  ? 'border-sage bg-sage-tint text-sage-ink'
+                  : 'border-line bg-paper text-ink-muted hover:text-ink hover:bg-parchment'
+              }`}
+            >
+              <UserRound className="w-[18px] h-[18px]" strokeWidth={1.8} />
+            </button>
           </div>
         </div>
 
