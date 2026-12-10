@@ -160,6 +160,26 @@ export function useWorkbookState(uid: string | null) {
     showToast(nextDoneState ? 'Розділ позначено завершеним' : 'Позначку завершення знято');
   }, [persistState, showToast]);
 
+  const completeExercise = useCallback((chapterNumber: number) => {
+    persistState((prev) => {
+      const key = `ch${chapterNumber}`;
+      const existing = prev.pages[key] || {};
+      const completedExercises = Array.isArray(existing.completedExercises)
+        ? [...existing.completedExercises]
+        : [];
+      const exerciseId = `chapter-${chapterNumber}-exercise-1`;
+      if (completedExercises.includes(exerciseId)) return prev;
+      return {
+        ...prev,
+        pages: {
+          ...prev.pages,
+          [key]: { ...existing, completedExercises: [...completedExercises, exerciseId] },
+        },
+      };
+    });
+    showToast('Вправу позначено виконаною');
+  }, [persistState, showToast]);
+
   const saveDraft = useCallback((chapterNumber: number, page: number, draft: string) => {
     persistState((prev) => {
       const key = `ch${chapterNumber}`;
@@ -212,6 +232,6 @@ export function useWorkbookState(uid: string | null) {
   return {
     state, loading, toastMessage, showToast, donePagesCount, readyChaptersCount,
     completedReadyChaptersCount, completedAllChaptersCount, touchChapter, setChapterPage,
-    toggleChapterDone, saveDraft, saveReflection, deleteReflection, logPracticeSession,
+    toggleChapterDone, completeExercise, saveDraft, saveReflection, deleteReflection, logPracticeSession,
   };
 }

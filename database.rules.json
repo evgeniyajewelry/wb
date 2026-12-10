@@ -7,6 +7,34 @@
         ".read": "auth !== null && auth.uid === $uid",
         ".write": "auth !== null && auth.uid === $uid"
       }
+    },
+    "reviewSubmissions": {
+      "$uid": {
+        ".read": "auth !== null && auth.uid === $uid",
+        "$workbookId": {
+          ".write": "auth !== null && auth.uid === $uid && !data.exists() && newData.child('userId').val() === auth.uid && newData.child('workbookId').val() === $workbookId && newData.child('status').val() === 'pending' && newData.child('rating').isNumber() && newData.child('rating').val() >= 1 && newData.child('rating').val() <= 5 && newData.child('text').isString() && newData.child('text').val().length >= 20 && newData.child('text').val().length <= 1500 && newData.child('anonymous').isBoolean() && newData.child('authorName').isString() && newData.child('authorName').val().length >= 2 && newData.child('authorName').val().length <= 40 && (root.child('users').child(auth.uid).child('progress').child('pages').child('ch1').child('completedExercises').hasChildren() || root.child('users').child(auth.uid).child('progress').child('pages').child('ch2').child('completedExercises').hasChildren() || root.child('users').child(auth.uid).child('progress').child('pages').child('ch3').child('completedExercises').hasChildren() || root.child('users').child(auth.uid).child('progress').child('pages').child('ch4').child('completedExercises').hasChildren() || root.child('users').child(auth.uid).child('progress').child('pages').child('ch5').child('completedExercises').hasChildren() || root.child('users').child(auth.uid).child('progress').child('pages').child('ch6').child('completedExercises').hasChildren() || root.child('users').child(auth.uid).child('progress').child('pages').child('ch7').child('completedExercises').hasChildren() || root.child('users').child(auth.uid).child('progress').child('pages').child('ch8').child('completedExercises').hasChildren() || root.child('users').child(auth.uid).child('progress').child('pages').child('ch9').child('completedExercises').hasChildren() || root.child('users').child(auth.uid).child('progress').child('pages').child('ch10').child('completedExercises').hasChildren() || root.child('users').child(auth.uid).child('progress').child('pages').child('ch11').child('completedExercises').hasChildren() || root.child('users').child(auth.uid).child('progress').child('pages').child('ch12').child('completedExercises').hasChildren() || root.child('users').child(auth.uid).child('progress').child('pages').child('ch13').child('completedExercises').hasChildren() || root.child('users').child(auth.uid).child('progress').child('pages').child('ch14').child('completedExercises').hasChildren() || root.child('users').child(auth.uid).child('progress').child('pages').child('ch15').child('completedExercises').hasChildren())",
+          ".validate": "newData.hasChildren(['userId', 'workbookId', 'workbookTitle', 'authorName', 'anonymous', 'rating', 'text', 'status', 'createdAt'])"
+        }
+      }
+    },
+    "commentSubmissions": {
+      "$uid": {
+        ".read": "auth !== null && auth.uid === $uid",
+        "$reviewId": {
+          "$commentId": {
+            ".write": "auth !== null && auth.uid === $uid && !data.exists() && root.child('publicReviews').child($reviewId).exists() && newData.child('userId').val() === auth.uid && newData.child('reviewId').val() === $reviewId && newData.child('status').val() === 'pending' && newData.child('text').isString() && newData.child('text').val().length >= 3 && newData.child('text').val().length <= 500 && newData.child('anonymous').isBoolean() && newData.child('authorName').isString() && newData.child('authorName').val().length >= 2 && newData.child('authorName').val().length <= 40",
+            ".validate": "newData.hasChildren(['userId', 'reviewId', 'authorName', 'anonymous', 'text', 'status', 'createdAt'])"
+          }
+        }
+      }
+    },
+    "publicReviews": {
+      ".read": true,
+      ".write": false
+    },
+    "publicComments": {
+      ".read": true,
+      ".write": false
     }
   }
 }

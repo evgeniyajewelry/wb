@@ -20,7 +20,7 @@ export default function App() {
   const {
     state, loading: progressLoading, toastMessage, donePagesCount, readyChaptersCount,
     completedReadyChaptersCount, touchChapter, setChapterPage, toggleChapterDone,
-    saveDraft, saveReflection, deleteReflection, logPracticeSession,
+    completeExercise, saveDraft, saveReflection, deleteReflection, logPracticeSession,
   } = useWorkbookState(user?.uid ?? null);
 
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
@@ -58,6 +58,7 @@ export default function App() {
   }, [state.lastChapterNumber, openChapter, navigate]);
 
   const quickReadLabel = state.lastChapterNumber ? `Розділ ${state.lastChapterNumber}` : 'До воркбуку';
+  const hasCompletedExercise = Object.values(state.pages).some((page) => (page.completedExercises?.length ?? 0) > 0);
   const activeChapter = activeChapterNumber !== null
     ? CHAPTERS.find((c) => c.number === activeChapterNumber) ?? null : null;
 
@@ -79,9 +80,9 @@ export default function App() {
     >
       {currentView === 'home' && <HomeView state={state} donePagesCount={donePagesCount} readyChaptersCount={readyChaptersCount} completedReadyChaptersCount={completedReadyChaptersCount} onNavigate={navigate} onOpenChapter={openChapter} />}
       {currentView === 'workbooks' && <WorkbooksView onOpenFirstWorkbook={() => navigate('workbook-1')} />}
-      {currentView === 'workbook-1' && <WorkbookView state={state} onOpenChapter={openChapter} />}
-      {currentView === 'reader' && activeChapter && <ReaderView chapter={activeChapter} state={state} onBackToWorkbook={() => navigate('workbook-1')} onOpenChapter={openChapter} onPageChange={setChapterPage} onToggleChapterDone={toggleChapterDone} onSaveDraft={saveDraft} onSaveReflection={saveReflection} onLogSession={logPracticeSession} />}
-      {currentView === 'reader' && !activeChapter && <WorkbookView state={state} onOpenChapter={openChapter} />}
+      {currentView === 'workbook-1' && <WorkbookView state={state} onOpenChapter={openChapter} user={user ? { uid: user.uid, displayName: user.displayName } : null} hasCompletedExercise={hasCompletedExercise} onGoToAccount={() => navigate('account')} />}
+      {currentView === 'reader' && activeChapter && <ReaderView chapter={activeChapter} state={state} onBackToWorkbook={() => navigate('workbook-1')} onOpenChapter={openChapter} onPageChange={setChapterPage} onToggleChapterDone={toggleChapterDone} onCompleteExercise={completeExercise} onSaveDraft={saveDraft} onSaveReflection={saveReflection} onLogSession={logPracticeSession} />}
+      {currentView === 'reader' && !activeChapter && <WorkbookView state={state} onOpenChapter={openChapter} user={user ? { uid: user.uid, displayName: user.displayName } : null} hasCompletedExercise={hasCompletedExercise} onGoToAccount={() => navigate('account')} />}
       {currentView === 'practices' && <PracticesView state={state} onOpenChapter={openChapter} onLogSession={logPracticeSession} />}
       {currentView === 'progress' && <ProgressView state={state} donePagesCount={donePagesCount} readyChaptersCount={readyChaptersCount} completedReadyChaptersCount={completedReadyChaptersCount} onOpenChapter={openChapter} />}
       {currentView === 'reflections' && <ReflectionsView reflections={state.reflections} onDeleteReflection={deleteReflection} onOpenChapter={openChapter} onGoToWorkbook={() => navigate('workbook-1')} />}

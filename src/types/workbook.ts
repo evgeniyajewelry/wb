@@ -10,6 +10,7 @@ export interface Chapter {
 export interface ChapterPageState {
   page?: number;
   completedPages?: number[];
+  completedExercises?: string[];
   draft?: string;
   chapterDone?: boolean;
   lastOpenedAt?: string;
