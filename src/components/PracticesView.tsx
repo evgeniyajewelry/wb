@@ -1,3 +1,5 @@
+import { publishedPractices } from '../data/cms';
+import { ManagedPracticesView } from './ManagedPracticesView';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Check, Pause, Play, RotateCcw } from 'lucide-react';
 import { CHAPTERS, extractPracticeMetadata } from '../data/chapters';
@@ -9,7 +11,11 @@ interface PracticesViewProps {
   onLogSession: (chapterNumber: number, title: string, durationMinutes: number) => void;
 }
 
-export function PracticesView({
+export function PracticesView(props: PracticesViewProps) {
+  return publishedPractices === null ? <LegacyPracticesView {...props} /> : <ManagedPracticesView {...props} practices={publishedPractices} />;
+}
+
+function LegacyPracticesView({
   state,
   onOpenChapter,
   onLogSession,

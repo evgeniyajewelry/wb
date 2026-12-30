@@ -1,0 +1,63 @@
+.cms { min-height: 100vh; background: #f6f5f1; color: #262923; font-family: Inter, system-ui, sans-serif; padding: 0 4vw 40px; }
+.cms * { box-sizing: border-box; }
+.cms-header, .cms-toolbar, .cms-editor-head, .cms-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cms-header { border-bottom: 1px solid #d7d8cf; padding: 24px 0; }
+.cms-brand { font-family: Georgia, serif; font-size: 30px; letter-spacing: .13em; }
+.cms-brand span { font: 600 11px system-ui; letter-spacing: .1em; background: #dce5d5; padding: 5px 8px; border-radius: 5px; vertical-align: middle; }
+.cms p { margin: 6px 0; }
+.cms a { color: #35563b; }
+.cms-toolbar { padding: 24px 0; }
+.cms-toolbar strong { font-size: 23px; }
+.cms small { display: block; color: #62685e; margin-top: 4px; }
+.cms-grid { display: grid; grid-template-columns: minmax(220px, 28%) minmax(0, 1fr); gap: 20px; align-items: start; }
+.cms aside, .cms main { border: 1px solid #d7d8cf; background: #fff; border-radius: 14px; padding: 20px; }
+.cms button, .cms input, .cms textarea, .cms select { font: inherit; }
+.cms button { border: 1px solid #c9cdc2; background: #fff; color: inherit; padding: 9px 13px; border-radius: 8px; cursor: pointer; }
+.cms button:hover { background: #edf1e9; }
+.cms button.cms-primary { background: #35563b; color: white; border-color: #35563b; }
+.cms input, .cms textarea, .cms select { width: 100%; border: 1px solid #c9cdc2; border-radius: 8px; padding: 10px 12px; color: #262923; background: white; }
+.cms aside > button { width: 100%; margin: 12px 0; }
+.cms nav { display: grid; gap: 5px; max-height: 65vh; overflow: auto; }
+.cms nav button { text-align: left; border-color: transparent; }
+.cms nav button.selected { background: #e1eadc; border-color: #a8b99f; }
+.cms h1 { font: 32px Georgia, serif; margin: 0; }
+.cms label { display: grid; gap: 7px; margin-top: 18px; font-weight: 600; }
+.cms textarea { resize: vertical; line-height: 1.6; font-weight: 400; }
+.cms details { margin-top: 16px; }
+.cms summary { cursor: pointer; color: #35563b; }
+.cms-preview { padding: 16px; background: #f6f5f1; white-space: pre-wrap; }
+.cms-footer { margin-top: 24px; border-top: 1px solid #d7d8cf; padding-top: 16px; }
+.cms-footer .cms-actions { justify-content: flex-start; flex-wrap: wrap; }
+@media (max-width: 720px) {
+  .cms-grid { grid-template-columns: 1fr; }
+  .cms-toolbar { flex-wrap: wrap; }
+  .cms nav { max-height: 230px; }
+}
+
+.admin-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 28px; padding-top: 24px; align-items: start; }
+.cms .admin-nav { padding: 10px; }
+.cms .admin-nav nav { max-height: none; gap: 4px; }
+.cms .admin-nav button { display: flex; align-items: center; gap: 10px; padding: 11px; }
+.admin-body { min-width: 0; }
+.admin-body > section[hidden] { display: none; }
+.admin-body > section > h1 { margin-bottom: 6px; }
+.admin-lead { color: #62685e; margin-bottom: 20px !important; }
+.admin-stats, .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin: 16px 0; }
+.admin-stats button { display: grid; text-align: left; gap: 6px; padding: 18px; }
+.admin-stats strong { font: 34px Georgia, serif; }
+.admin-stats span { font-size: 12px; color: #35563b; }
+.admin-card { background: white; border: 1px solid #d7d8cf; border-radius: 14px; padding: 20px; margin: 14px 0; }
+.admin-card h2 { font: 23px Georgia, serif; }
+.admin-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #e0e2da; flex-wrap: wrap; }
+.admin-save { margin-top: 20px; padding-top: 14px; border-top: 1px solid #e0e2da; }
+.cms .admin-check { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.cms .admin-check input { width: auto; }
+.media-grid .admin-card { margin: 0; overflow: hidden; }
+.media-grid img, .media-placeholder { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; background: #e1eadc; }
+.media-placeholder { display: grid; place-items: center; }
+.media-grid .cms-actions { margin-top: 12px; flex-wrap: wrap; }
+.admin-alert { background: #fff1db; padding: 12px; border-radius: 8px; margin-bottom: 12px; }
+@media (max-width: 850px) {
+  .admin-layout { grid-template-columns: 1fr; gap: 16px; }
+  .cms .admin-nav nav { display: flex; flex-wrap: wrap; }
+}

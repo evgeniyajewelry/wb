@@ -1,4 +1,27 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { getMedia } from '../data/cms';
+
+function CmsAttachment({ id, label }: { id: string; label: string }) {
+  const [media, setMedia] = useState<{ url: string; type: string } | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let active = true;
+    let objectUrl: string | undefined;
+    void getMedia(id).then(async item => {
+      if (!item) throw new Error('Material unavailable');
+      const blob = await (await fetch(item.data)).blob();
+      if (!active) return;
+      objectUrl = URL.createObjectURL(blob);
+      setMedia({ url: objectUrl, type: item.type });
+    }).catch(() => { if (active) setFailed(true); });
+    return () => { active = false; if (objectUrl) URL.revokeObjectURL(objectUrl); };
+  }, [id]);
+  if (failed) return <span>Матеріал недоступний</span>;
+  if (!media) return <span>Завантаження матеріалу…</span>;
+  if (media.type.startsWith('image/')) return <img src={media.url} alt={label} className="max-w-full rounded-xl" />;
+  if (media.type.startsWith('audio/')) return <audio controls src={media.url} aria-label={label} className="w-full" />;
+  return <a href={media.url} target="_blank" rel="noreferrer" className="text-sage underline">{label}</a>;
+}
 
 interface ChapterContentProps {
   paragraphs: string[];
@@ -84,6 +107,8 @@ export function ChapterContent({ paragraphs, isFirstPage = false }: ChapterConte
     <div className="space-y-5 text-[16px] leading-[1.78] text-ink max-w-[68ch]">
       {paragraphs.map((rawBlock, index) => {
         const block = rawBlock.trim();
+        const attachment = block.match(/^!?\[([^\]]*)\]\(cms-media:([A-Za-z0-9_-]+)\)$/);
+        if (attachment) return <CmsAttachment key={index} id={attachment[2]} label={attachment[1]} />;
         const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
 
         // Multi-line bullet list where every line begins with "- "
