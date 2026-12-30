@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUp, BookOpen, ChevronRight, CircleHelp, Clock, Compass, Home, LogOut, Mail, Menu, Moon, PenLine, Sun, UserRound, X } from 'lucide-react';
 import type { ViewRoute } from '../types/workbook';
+import { siteSettings } from '../data/cms';
 
 interface LayoutProps {
   currentView: ViewRoute;
@@ -112,7 +113,7 @@ export function Layout({
             aria-label="Sensum — на головну"
             className="font-serif text-2xl font-semibold tracking-tight text-ink hover:text-sage transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-11"
           >
-            Sensum
+            {siteSettings.title}
           </button>
 
           <nav aria-label="Основна навігація" className="hidden xl:flex flex-1 items-center justify-center gap-3 2xl:gap-4 min-w-0">
@@ -189,7 +190,7 @@ export function Layout({
       <footer className="border-t border-line bg-paper/60 hidden md:block">
         <div className="max-w-[1200px] mx-auto px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
           <p>
-            Sensum · Простір навчання та відкриттів. Прогрес можна зберігати локально або синхронізувати з особистим акаунтом.
+            {siteSettings.title} · {siteSettings.description}
           </p>
           <div className="flex items-center gap-5">
             <button type="button" onClick={() => onNavigate('workbook-1')} className="hover:text-ink transition-colors whitespace-nowrap cursor-pointer">
