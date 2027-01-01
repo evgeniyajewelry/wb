@@ -14,6 +14,7 @@ import { CHAPTERS } from './data/chapters';
 import { useAuth } from './hooks/useAuth';
 import { useUserProfile } from './hooks/useUserProfile';
 import { useWorkbookState } from './hooks/useWorkbookState';
+import { readRoute, writeRoute } from './lib/route';
 import type { ViewRoute } from './types/workbook';
 
 export default function App() {
@@ -29,8 +30,8 @@ export default function App() {
     try { return localStorage.getItem('wb-theme') === 'dark' ? 'dark' : 'light'; }
     catch { return 'light'; }
   });
-  const [currentView, setCurrentView] = useState<ViewRoute>('home');
-  const [activeChapterNumber, setActiveChapterNumber] = useState<number | null>(null);
+  const [currentView, setCurrentView] = useState<ViewRoute>(() => readRoute().view);
+  const [activeChapterNumber, setActiveChapterNumber] = useState<number | null>(() => readRoute().chapter);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -41,13 +42,26 @@ export default function App() {
     setTheme((currentTheme) => currentTheme === 'light' ? 'dark' : 'light');
   }, []);
 
+  // Кнопки браузера «Назад» і «Вперед».
+  useEffect(() => {
+    const syncRoute = () => {
+      const route = readRoute();
+      setCurrentView(route.view);
+      setActiveChapterNumber(route.chapter);
+    };
+    window.addEventListener('popstate', syncRoute);
+    return () => window.removeEventListener('popstate', syncRoute);
+  }, []);
+
   const navigate = useCallback((view: ViewRoute) => {
+    writeRoute(view);
     setCurrentView(view);
     if (view !== 'reader') setActiveChapterNumber(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const openChapter = useCallback((chapterNumber: number) => {
+    writeRoute('reader', chapterNumber);
     setActiveChapterNumber(chapterNumber);
     setCurrentView('reader');
     touchChapter(chapterNumber);
@@ -64,7 +78,8 @@ export default function App() {
   const activeChapter = activeChapterNumber !== null
     ? CHAPTERS.find((c) => c.number === activeChapterNumber) ?? null : null;
 
-  if (progressLoading) {
+  // Після оновлення сторінки розділ показуємо лише з прогресом потрібного користувача.
+  if (progressLoading || (authLoading && currentView === 'reader')) {
     return <main className="min-h-screen bg-canvas text-ink flex items-center justify-center"><p className="text-sm text-ink-muted">Завантажуємо ваш прогрес…</p></main>;
   }
 

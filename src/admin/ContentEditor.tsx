@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Bold, Eye, Heading, History, Italic, List, ListOrdered, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Bold, ExternalLink, Eye, Heading, History, Italic, List, ListOrdered, Pencil, Plus, Trash2 } from 'lucide-react';
 import { ChapterContent } from '../components/ChapterContent';
 import { CHAPTERS, getChapterParagraphs, PARAGRAPHS_PER_PAGE } from '../data/chapters';
 import { isChapterList } from '../lib/content';
@@ -156,10 +156,11 @@ export function ContentEditor({ onSessionExpired }: { onSessionExpired: () => vo
       if (action === 'publish') {
         setPublished(serialize(result.chapters));
         setHistory((list) => [result.history, ...list].slice(0, 20));
-        // Оновлюємо кеш сайту, щоб нова версія з'явилася без зайвого перезавантаження.
-        window.setTimeout(() => { void fetch('/api/content').catch(() => undefined); }, 11000);
-      }
-      setNotice(action === 'publish' ? 'Опубліковано. На сайті зміни з’являться приблизно за пів хвилини.' : 'Чернетку збережено. На сайті поки що нічого не змінилося.');
+        // Перевіряємо саме те, що отримують читачі.
+        const live = await fetch('/api/content', { cache: 'no-store' }).then((r) => r.json()).catch(() => null);
+        if (isChapterList(live?.chapters) && serialize(live.chapters) === serialize(result.chapters)) setNotice('Опубліковано: нова версія вже на сайті. Оновіть сторінку сайту, щоб її побачити.');
+        else setError('Версію збережено, але сайт поки віддає стару. Зачекайте хвилину й оновіть сайт. Якщо не допоможе, перевірте в логах Vercel запит /api/content.');
+      } else setNotice('Чернетку збережено. Її бачите лише ви: щоб зміни з’явилися на сайті, натисніть «Опублікувати».');
     } catch (e) { handleError(e); }
     finally { setBusy(false); }
   }
@@ -192,9 +193,10 @@ export function ContentEditor({ onSessionExpired }: { onSessionExpired: () => vo
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="font-semibold">Воркбук «Підсвідомість може все»</h2>
-          <p className="text-sm text-ink-muted">{dirty ? 'Є незбережені зміни' : unpublished ? 'Чернетку збережено, на сайті ще попередня версія' : 'Усі зміни опубліковано'}</p>
+          <p className={`text-sm ${unpublished ? 'font-semibold text-amber-warm' : 'text-ink-muted'}`}>{dirty ? 'Є незбережені зміни' : unpublished ? 'Чернетку збережено, але НЕ опубліковано: на сайті попередня версія' : 'Усі зміни опубліковано'}</p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <a href="/#/workbook-1" target="_blank" rel="noreferrer" className={buttonClass}><ExternalLink className="h-4 w-4" /> Сайт</a>
           <button type="button" aria-expanded={historyOpen} onClick={() => setHistoryOpen((open) => !open)} className={buttonClass}><History className="h-4 w-4" /> Історія</button>
           <button type="button" disabled={busy || !dirty} onClick={() => void submit('save')} className={buttonClass}>Зберегти чернетку</button>
           <button type="button" disabled={busy || !unpublished} onClick={() => void submit('publish')} className="inline-flex min-h-11 items-center rounded-lg bg-sage px-4 text-sm font-semibold text-paper hover:bg-sage-hover disabled:opacity-50">{busy ? 'Зачекайте…' : 'Опублікувати'}</button>

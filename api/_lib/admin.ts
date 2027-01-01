@@ -6,15 +6,28 @@ const serviceAccountRaw = process.env.FIREBASE_SERVICE_ACCOUNT;
 if (!serviceAccountRaw) throw new Error('Missing FIREBASE_SERVICE_ACCOUNT');
 const serviceAccount = JSON.parse(serviceAccountRaw);
 
-const app = getApps()[0] ?? initializeApp({
-  credential: cert(serviceAccount),
-  databaseURL: process.env.FIREBASE_DATABASE_URL || 'https://workbooks-68cf7-default-rtdb.europe-west1.firebasedatabase.app',
-});
+const credential = cert(serviceAccount);
+const databaseURL = process.env.FIREBASE_DATABASE_URL || 'https://workbooks-68cf7-default-rtdb.europe-west1.firebasedatabase.app';
+const app = getApps()[0] ?? initializeApp({ credential, databaseURL });
 
 export const adminAuth = getAuth(app);
 export const adminDb = getDatabase(app);
 export const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
 export const OTP_HASH_SECRET = serviceAccount.private_key as string;
+
+/**
+ * Читання через REST: на відміну від SDK, не тримає WebSocket-з'єднання,
+ * яке «засинає» разом із serverless-функцією між запитами.
+ */
+export async function readRest(path: string): Promise<unknown> {
+  const { access_token: token } = await credential.getAccessToken();
+  const response = await fetch(`${databaseURL.replace(/\/+$/, '')}/${path}.json`, {
+    headers: { Authorization: `Bearer ${token}` },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new Error(`Realtime Database REST: ${response.status}`);
+  return response.json();
+}
 
 export function json(res: any, status: number, body: unknown) {
   res.status(status).setHeader('Content-Type', 'application/json; charset=utf-8').send(JSON.stringify(body));
