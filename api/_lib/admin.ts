@@ -25,10 +25,13 @@ export function parseBody(req: any) {
 }
 export function setCookie(res: any, name: string, value: string, maxAge: number) {
   const cookie = `${name}=${encodeURIComponent(value)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
-  res.setHeader('Set-Cookie', cookie);
+  const current = res.getHeader('Set-Cookie');
+  res.setHeader('Set-Cookie', current ? [...(Array.isArray(current) ? current : [current]), cookie] : cookie);
 }
 export function clearCookie(res: any, name: string) {
-  res.setHeader('Set-Cookie', `${name}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`);
+  const cookie = `${name}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`;
+  const current = res.getHeader('Set-Cookie');
+  res.setHeader('Set-Cookie', current ? [...(Array.isArray(current) ? current : [current]), cookie] : cookie);
 }
 export function getCookie(req: any, name: string): string | null {
   const raw = req.headers?.cookie || '';
