@@ -43,7 +43,7 @@ export default async function handler(req: any, res: any) {
     const challengeId = randomUUID();
     const codeHash = createHmac('sha256', OTP_HASH_SECRET).update(`${challengeId}:${code}`).digest('hex');
     await adminDb.ref(`adminOtpChallenges/${challengeId}`).set({
-      uid: user.uid, codeHash, expiresAt: now + OTP_TTL_MS, attempts: 0, createdAt: now,
+      uid: user.uid, idToken: credentials.idToken, codeHash, expiresAt: now + OTP_TTL_MS, attempts: 0, createdAt: now,
     });
 
     const mailResponse = await fetch('https://api.resend.com/emails', {
