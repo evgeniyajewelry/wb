@@ -9,7 +9,7 @@ export default async function handler(req: any, res: any) {
   try {
     const ref = adminDb.ref(`adminOtpChallenges/${challengeId}`);
     const snapshot = await ref.get();
-    const challenge = snapshot.val() as { uid: string; codeHash: string; expiresAt: number; attempts: number } | null;
+    const challenge = snapshot.val() as { uid: string; idToken: string; codeHash: string; expiresAt: number; attempts: number } | null;
     if (!challenge) return json(res, 401, { error: 'Код недействителен. Запросите новый.' });
     if (Date.now() > challenge.expiresAt) {
       await ref.remove(); clearCookie(res, 'sensum_admin_challenge');
@@ -32,11 +32,7 @@ export default async function handler(req: any, res: any) {
       return json(res, 403, { error: 'У этой учётной записи нет прав администратора.' });
     }
     await ref.remove();
-    const sessionCookie = await adminAuth.createSessionCookie(
-      // A fresh custom token is not an ID token; mint a custom claim-bound session from a verified sign-in token instead.
-      // The ID token is stored only in the server-side challenge during the next revision.
-      '', { expiresIn: 4 * 60 * 60 * 1000 },
-    );
+    const sessionCookie = await adminAuth.createSessionCookie(challenge.idToken, { expiresIn: 4 * 60 * 60 * 1000 });
     setCookie(res, 'sensum_admin_session', sessionCookie, 4 * 60 * 60);
     clearCookie(res, 'sensum_admin_challenge');
     return json(res, 200, { ok: true });
