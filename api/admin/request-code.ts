@@ -1,5 +1,5 @@
 import { createHmac, randomInt, randomUUID } from 'node:crypto';
-import { ADMIN_EMAIL, OTP_HASH_SECRET, adminAuth, adminDb, json, parseBody, setCookie, methodNotAllowed } from '../_lib/admin';
+import { ADMIN_EMAIL, OTP_HASH_SECRET, adminAuth, adminDb, json, parseBody, setCookie, methodNotAllowed } from '../_lib/admin.js';
 
 const WINDOW_MS = 5 * 60 * 1000;
 const OTP_TTL_MS = 5 * 60 * 1000;

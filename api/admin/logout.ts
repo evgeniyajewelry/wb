@@ -1,4 +1,4 @@
-import { clearCookie, json, methodNotAllowed } from '../_lib/admin';
+import { clearCookie, json, methodNotAllowed } from '../_lib/admin.js';
 
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') return methodNotAllowed(res, 'POST');

@@ -1,4 +1,4 @@
-import { json, requireAdmin, methodNotAllowed } from '../_lib/admin';
+import { json, requireAdmin, methodNotAllowed } from '../_lib/admin.js';
 
 export default async function handler(req: any, res: any) {
   if (req.method !== 'GET') return methodNotAllowed(res, 'GET');

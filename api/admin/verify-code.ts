@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { ADMIN_EMAIL, OTP_HASH_SECRET, adminAuth, adminDb, json, parseBody, getCookie, setCookie, clearCookie, methodNotAllowed } from '../_lib/admin';
+import { ADMIN_EMAIL, OTP_HASH_SECRET, adminAuth, adminDb, json, parseBody, getCookie, setCookie, clearCookie, methodNotAllowed } from '../_lib/admin.js';
 
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') return methodNotAllowed(res, 'POST');
